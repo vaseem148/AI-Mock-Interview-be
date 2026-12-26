@@ -1,0 +1,155 @@
+# The first job: no long career to talk about, and that is fine.
+
+- id: fj-project
+  topic: Projects
+  level: 1
+  ask: Tell me about something you built or organised outside of your classes.
+  points:
+    - say: Says what it was and for whom
+      claim: The speaker describes a project and who it was for.
+      hear: project, app, website, event, club, built, organised, organized, for, friends
+      probe: Who was it for?
+    - say: Says why they did it
+      claim: The speaker explains why they started it or which problem it solved.
+      hear: because, problem, wanted, annoyed, needed, idea, noticed, why
+      probe: Why did you start it at all?
+    - say: Makes their own part clear
+      claim: The speaker says what they did themselves.
+      hear: i built, i wrote, i did, i organised, i organized, my part, i made, i was responsible
+      probe: Which part did you do, and which part did the others do?
+    - say: Tells about something difficult
+      claim: The speaker describes a difficulty and how they solved it.
+      hear: difficult, problem was, did not work, hard, solved, figured, stuck, error, tried
+      probe: What was the hardest moment?
+    - say: Says what came of it
+      claim: The speaker tells the result, for example how many people used it or came.
+      hear: people, users, came, still, now, used, result, finally, in the end
+      probe: How many people used it or came to it?
+  strong: >
+    In our hostel nobody knew when the washing machines were free. There were four for a hundred and twenty people, and you walked down three floors to find out. So I put a small sensor on each of them that feels the vibration, and a page that shows green or red. I did the sensors and the page, a friend helped me with the boxes, because I cannot saw. The hardest part was that the machine stands still between washing and spinning, and my page
+    said "free" and people came down and got angry at me. I now wait for four quiet minutes before I say so. About ninety people opened it in the first week, and it still runs, somebody from the year below looks after it.
+
+- id: fj-why
+  topic: Motivation
+  level: 1
+  ask: We have two hundred applications for this job, and many of them have better grades than you. Why should we talk to you?
+  points:
+    - say: Stays calm and does not apologise
+      claim: The speaker answers with confidence and does not make excuses.
+      hear: true, that is fair, that's fair, grades, understand, but, still, yes
+      probe: Do your grades worry you?
+    - say: Names one strength
+      claim: The speaker names a particular strength.
+      hear: i am good at, i'm good at, my strength, i can, learn quickly, finish, i know, i always
+      probe: What can you do better than most people in your year?
+    - say: Proves it with an example
+      claim: The speaker gives an example of something they did that shows this strength.
+      hear: for example, last year, built, when, project, i did, once, internship
+      probe: Can you prove that with something you did?
+    - say: Connects it with this job
+      claim: The speaker explains how this helps in this job or this company.
+      hear: here, your, this job, this role, you need, your team, that is what, help you
+      probe: And why does that matter for us?
+  strong: >
+    That is fair, my grades are in the middle. What I am good at is finishing things. In my second year six of us started an app for the canteen, and after a month I was the only one left. I could have stopped as well. I went to the kitchen, asked them what they needed, threw away half of our plan, and three months later they used it every day to count the meals. They throw away about
+    a fifth less food now. Your advertisement says that you are five people and that everybody has to look after their own part from the first week. That is exactly the thing I have already done once, without anybody telling me to. I think that will matter more here than one grade.
+
+- id: fj-weakness
+  topic: Self-knowledge
+  level: 1
+  ask: What are you not good at yet?
+  points:
+    - say: Names a real weakness
+      claim: The speaker admits a real weakness.
+      hear: not good at, i struggle, difficult for me, weakness, hard for me, too, bad at, i find it hard
+      probe: Being too much of a perfectionist does not count. What is a real one?
+    - say: Gives an example
+      claim: The speaker gives an example of when this weakness caused a problem.
+      hear: for example, once, last, when, project, exam, because of, happened
+      probe: When did that last get you into trouble?
+    - say: Says what they do about it
+      claim: The speaker does something to get better at it.
+      hear: now i, i started, practise, practice, every, learning, course, write down, try to
+      probe: What do you do about it?
+    - say: Stays honest about where they are
+      claim: The speaker says that it is getting better but is not solved.
+      hear: better, not yet, still, slowly, already, getting, not perfect, sometimes
+      probe: And how far have you come with it?
+  strong: >
+    I ask for help too late. In my last semester I was stuck on a problem with a database for four days, and I told the others only when it was nearly too late. Somebody solved it in ten minutes, she had seen it before. I felt stupid, but the really stupid part was the four days. Now I have a rule: if I have not moved for an hour, I write down what I tried, in three lines, and send it to somebody. Half of the
+    time I find the answer while I write. I am not done with it, I still notice that I want to wait until the evening. But in the last project it was hours and not days.
+
+- id: fj-learn
+  topic: Learning
+  level: 1
+  ask: Tell me about something difficult that you taught yourself. How did you go about it?
+  points:
+    - say: Says what and why
+      claim: The speaker names something they taught themselves and why they wanted to learn it.
+      hear: learned, taught myself, wanted, because, learn, language, needed
+      probe: Why did you want to learn that?
+    - say: Describes how they did it
+      claim: The speaker describes steps or a routine for learning.
+      hear: every day, first, then, video, book, tutorial, small, practise, practice, hour, started with
+      probe: How did an ordinary day of learning look?
+    - say: Tells about getting stuck
+      claim: The speaker tells about a difficulty while learning and how they got past it.
+      hear: stuck, gave up, did not understand, difficult, frustrated, asked, problem, wrong
+      probe: Where did you nearly give up?
+    - say: Shows what they can do now
+      claim: The speaker says what they can do now or what they made with it.
+      hear: now i can, built, today, able, finished, made, use it, understand
+      probe: What can you do today that you could not do then?
+  strong: >
+    I taught myself to solder and to read circuit plans, because my grandfather's radio was broken and nobody wanted to repair it any more. I started with a kit for children, a blinking light, and I burned my finger and the light. After that I did one small thing each Sunday. I got stuck when I did not understand transistors. Three videos did not help. What helped was to build the same circuit on a
+    board and change one part at a time and listen to what happened. After five months the radio played. It has a crackle that I never found. But since then I am not afraid of opening things, and in my studies I was the one who repaired the robot arm.
+
+- id: fj-team
+  topic: Working with others
+  level: 1
+  ask: In a group project one person does nothing. What do you do?
+  points:
+    - say: Talks to the person first
+      claim: The speaker talks to the person privately first.
+      hear: talk, ask, first, alone, private, call, speak, message
+      probe: Who do you talk to first?
+    - say: Wants to know the reason
+      claim: The speaker asks for the reason, because the person may have a problem.
+      hear: why, reason, maybe, problem, sick, does not understand, family, know what to do, overwhelmed
+      probe: What could be the reason?
+    - say: Makes the work clear
+      claim: The tasks are divided clearly with dates.
+      hear: task, divide, clear, date, list, who does what, small, deadline, plan
+      probe: How do you make sure that everybody knows what to do?
+    - say: Goes to the teacher only after that
+      claim: If nothing changes, the speaker brings it to the group or the teacher.
+      hear: teacher, professor, lecturer, if not, group, if nothing, then, supervisor
+      probe: And if nothing changes?
+  strong: >
+    I had exactly that last year. I first wrote to him alone, not in the group, and asked if everything was all right. It turned out that he had not understood the topic and was too ashamed to say it, because we had all nodded in the first meeting. So we gave him a smaller part, the interviews, with a date for each step, and I explained the rest to him in an hour. He did it well. If he
+    had not answered, I would have spoken about it openly with the whole group, and only then with the lecturer, and early enough that something could still change. What I would not do is quietly do his part and be angry for three months.
+
+- id: fj-five-years
+  topic: Motivation
+  level: 1
+  ask: What would you like to be able to do in two or three years?
+  points:
+    - say: Names a skill, not a title
+      claim: The speaker says what they want to be able to do.
+      hear: able to, learn, be good at, build, understand, lead, know how, can
+      probe: Not the title on your door. What would you like to be able to do?
+    - say: Says why that attracts them
+      claim: The speaker explains why this interests them.
+      hear: because, interests, like, enjoy, fascinates, saw, always, fun
+      probe: Why that, of all things?
+    - say: Says how this job leads there
+      claim: The speaker connects the goal with this job.
+      hear: here, your, this job, this team, you have, with you, that is why, chance
+      probe: What does our job have to do with that?
+    - say: Has already begun
+      claim: The speaker has already taken a first step towards it.
+      hear: already, started, at the moment, course, reading, last, first, i have, project
+      probe: What have you already done for it?
+  strong: >
+    In three years I want to be the person who is called when something is slow, and who enjoys it. I like it when a problem has a real answer that you can measure. In my final project I made a search eight times faster, and it was the best week of my studies, although I hardly slept. I know that I am at the very beginning. I read one chapter a week about how databases work inside, and I understand about half. You
+    have a system with many millions of entries, and two people here give talks about exactly this. I would like to sit near them.

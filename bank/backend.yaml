@@ -1,0 +1,366 @@
+# Backend developer.
+#
+# Each point has four parts:
+#   say    how the report names it
+#   claim  the sentence the judge looks for in the answer
+#   hear   words that usually come with it
+#   probe  what the interviewer asks when it is missing
+
+- id: be-slow-query
+  topic: Databases
+  level: 2
+  ask: A query on a table with fifty million rows takes eight seconds. How do you find out why, and what do you do about it?
+  points:
+    - say: Reads the query plan before changing anything
+      claim: The speaker looks at the query plan or runs EXPLAIN.
+      hear: explain, query plan, execution plan, explain analyze
+      probe: How would you see what the database is really doing with that query?
+    - say: Adds an index that fits the filter and the sort order
+      claim: The speaker adds an index on the columns that the query filters or sorts by.
+      hear: index, composite index, covering index, where clause
+      probe: Say the plan shows a full scan of the table. What do you do then?
+    - say: Knows what an index costs
+      claim: An index makes writes slower or takes up space.
+      hear: slower writes, write cost, insert, storage, disk space, overhead
+      probe: What does that index cost you every time a row is written?
+    - say: Reads less instead of only reading faster
+      claim: The speaker returns fewer rows or columns, for example with pagination, or splits up the table.
+      hear: pagination, limit, fewer columns, select star, partition, archive
+      probe: And if the index does not help, because the query really needs that many rows?
+    - say: Checks the result with numbers
+      claim: The speaker measures the query again after the change.
+      hear: measure, compare, before and after, milliseconds, monitor
+      probe: How do you know that it is fixed, and stays fixed?
+  strong: >
+    I would not touch anything before I have seen the plan. I run EXPLAIN ANALYZE with the real parameters and look for the step that takes the
+    time. If it scans the whole table, I add an index on the column in the WHERE clause, together with the column we sort by, so the database
+    reads only the rows it returns. An index is not free: every insert has to update it, so I look at how often we write to that table first. If the
+    query really needs a million rows, no index helps. Then I page through the result or keep a summary table. Afterwards I run the same query again,
+    compare the two times, and leave an alert on slow queries so I hear about it before a customer does.
+
+- id: be-idempotent
+  topic: APIs
+  level: 2
+  ask: A customer presses pay, the network drops, and the app sends the same request again. How do you make sure nobody pays twice?
+  points:
+    - say: Sends a key that is the same for every retry
+      claim: The client sends an idempotency key or a unique request id with the payment.
+      hear: idempotency key, idempotent, unique id, request id, token
+      probe: How does the server recognise that the second request is the same payment?
+    - say: Lets the database refuse the second one
+      claim: A unique constraint in the database prevents a second payment with the same key.
+      hear: unique constraint, unique index, constraint, insert, on conflict
+      probe: What if both requests arrive in the same millisecond, on two different servers?
+    - say: Answers the retry with the first result
+      claim: The second request gets the stored answer of the first one.
+      hear: same response, stored response, cached result, return the first
+      probe: What does the app get back when it sends the request for the second time?
+    - say: Handles a payment provider that does not answer
+      claim: The speaker keeps the payment as pending and checks its state with the payment provider later.
+      hear: pending, timeout, webhook, reconcile, status, retry
+      probe: And if your server calls the bank, and the bank does not answer?
+  strong: >
+    The app makes a random key when the customer presses pay and sends the same key with every retry. On the server I write the payment and the key in one
+    transaction, with a unique constraint on the key. If two copies arrive at once, the database lets one through and refuses the other, so I do not
+    depend on a check in my code. The second request then gets the stored answer of the first one, so the app cannot tell the difference. The hard part is
+    the call to the bank. If it times out I do not know whether the money moved, so the payment stays pending, I pass the same key to the bank, and a job
+    asks for the status until I know.
+
+- id: be-cache
+  topic: Caching
+  level: 2
+  ask: Your product page reads the same data from the database a thousand times a second. You want to put a cache in front. What can go wrong?
+  points:
+    - say: Names stale data and says how it is refreshed
+      claim: Cached data can be out of date, so it needs an expiry time or has to be deleted when the data changes.
+      hear: stale, out of date, ttl, expire, invalidate, invalidation
+      probe: The price changes in the database. When does the customer see the new one?
+    - say: Protects the database when an entry expires
+      claim: When a popular entry expires, many requests hit the database at the same moment.
+      hear: stampede, thundering herd, at the same time, lock, single flight, jitter
+      probe: What happens in the second when the most popular entry runs out?
+    - say: Decides what must never be cached
+      claim: Some data, such as stock, prices at checkout or personal data, must not come from the cache.
+      hear: checkout, personal, per user, stock, private, sensitive
+      probe: Is there anything on that page you would never take from the cache?
+    - say: Keeps working without the cache
+      claim: The service must still work when the cache is down.
+      hear: redis is down, fallback, fail, down, unavailable, circuit breaker
+      probe: And if the cache itself goes down on a busy evening?
+    - say: Measures the hit rate
+      claim: The speaker measures the hit rate of the cache.
+      hear: hit rate, hit ratio, measure, metrics
+      probe: How would you know that the cache is worth having?
+  strong: >
+    The first problem is stale data. I give every entry a short lifetime, and when somebody changes a price I delete the entry as part of the same change. The second one is
+    the moment a popular entry expires: a thousand requests miss together and all of them go to the database. I let one request rebuild it while the others
+    get the old value for a second. Some things I never take from a cache, like the price at checkout, or anything that belongs to one user. The page has
+    to survive without the cache too, slower, but alive, so I test that. And I watch the hit rate. If it is fifty percent, I have bought complexity and not speed.
+
+- id: be-queue
+  topic: Distributed systems
+  level: 2
+  ask: When do you move work out of a request and into a queue, and what do you have to take care of once it is there?
+  points:
+    - say: Picks work that is slow or may fail, and that nobody waits for
+      claim: Slow work that the user does not wait for, such as emails or reports, belongs in a queue.
+      hear: slow, email, report, background, asynchronous, not wait
+      probe: Can you give me an example from something you built?
+    - say: Expects the same message twice
+      claim: A message can be delivered more than once, so the worker must be idempotent.
+      hear: twice, at least once, duplicate, idempotent
+      probe: A worker dies right after it has sent the email. What happens to that message?
+    - say: Plans for messages that always fail
+      claim: Messages that keep failing go to a dead letter queue after a few retries.
+      hear: retry, dead letter, backoff, poison, max attempts
+      probe: What about a message that fails every single time?
+    - say: Watches the length and the age of the queue
+      claim: The speaker monitors how long the queue is or how old its messages are.
+      hear: monitor, queue length, lag, backlog, age, alert, depth
+      probe: How do you notice that the workers cannot keep up?
+    - say: Tells the user what is going on
+      claim: The user sees the state of the work or gets a notification when it is done.
+      hear: status, polling, notification, progress, webhook, 202
+      probe: What does the user see in the meantime?
+  strong: >
+    I move work into a queue when it is slow, may fail, and the user does not need the result right now. Sending an email or building a report is typical. The price is that a
+    message can arrive twice. If a worker dies after sending the email but before confirming the message, the next worker gets it again, so every job has to be safe to
+    run twice. I retry with growing pauses, and after five attempts the message goes to a separate queue where a person looks at it. The number I watch is the age of the
+    oldest message, because that is what the user feels. And the page says "we are preparing your report" instead of showing a spinner.
+
+- id: be-race
+  topic: Concurrency
+  level: 3
+  ask: Two people try to book the last seat at the same moment. Both see that it is free. How do you make sure only one of them gets it?
+  points:
+    - say: Explains the gap between checking and writing
+      claim: The problem is that both requests read that the seat is free before either of them writes.
+      hear: race condition, check then act, both read, between, same time
+      probe: Where exactly does it go wrong if you first check and then save?
+    - say: Uses the database to decide
+      claim: The speaker uses a unique constraint, a row lock or a conditional update in the database.
+      hear: unique constraint, select for update, row lock, transaction, optimistic, version, conditional update
+      probe: You have three servers, so a lock in your program does not help. What does?
+    - say: Handles the one who loses
+      claim: The second person gets a clear message that the seat is taken.
+      hear: error, message, conflict, 409, sorry, already taken, other seat
+      probe: What does the person see who was too late?
+    - say: Holds the seat while somebody pays
+      claim: The seat is reserved for a few minutes while the customer pays.
+      hear: hold, reserve, minutes, expire, timeout, temporary
+      probe: Paying takes two minutes. Who has the seat during that time?
+    - say: Proves it with a test
+      claim: The speaker tests it with many requests at the same time.
+      hear: test, parallel, concurrent, load test, simulate
+      probe: How would you convince me that this really works?
+  strong: >
+    The mistake is to check first and save later, because both requests check before either of them saves. I let the database decide. The simplest version is one statement: update the seat and set
+    the customer, where the seat is still free, and then look at how many rows changed. One request changes a row, the other changes none and gets a friendly
+    message with other seats. Because people need time to pay, I first write a hold that expires after five minutes, with a unique constraint on the seat. And I test it by
+    firing fifty bookings at one seat at the same time and checking that exactly one succeeds.
+
+- id: be-transaction
+  topic: Databases
+  level: 1
+  ask: What is a database transaction, and can you give me a case where you really need one?
+  points:
+    - say: All or nothing
+      claim: In a transaction either all changes happen or none of them.
+      hear: all or nothing, atomic, commit, rollback, roll back
+      probe: What happens to the first change if the second one fails?
+    - say: Gives a real example with two writes that belong together
+      claim: Moving money takes it from one account and adds it to another one.
+      hear: transfer, account, order, stock, inventory, payment
+      probe: Can you walk me through one example step by step?
+    - say: Mentions what others see meanwhile
+      claim: Other users do not see the changes before the transaction is committed.
+      hear: isolation, isolated, other users, dirty read, see the changes
+      probe: Somebody else reads the same rows while your transaction is still running. What do they see?
+    - say: Keeps transactions short
+      claim: A transaction should be short because it holds locks.
+      hear: short, locks, blocking, long running, deadlock, network call
+      probe: Would you call another service from inside a transaction?
+  strong: >
+    A transaction groups several changes so that either all of them happen or none. The classic case is moving money: I take a hundred from one account and add it to the other. If the server crashes in
+    between and there is no transaction, the money is gone. With one, the database undoes the first change. While it runs, other people keep seeing the old balance, not half of the change. I keep
+    transactions short because they hold locks. So I never call another service inside of one: if that service is slow, everybody who needs those rows waits.
+
+- id: be-rest
+  topic: APIs
+  level: 1
+  ask: You design an API for orders in an online shop. How do you lay it out, and what makes an API pleasant to use?
+  points:
+    - say: Names things and uses the HTTP methods for what they mean
+      claim: The API has resources such as orders and uses GET, POST, PATCH and DELETE on them.
+      hear: get, post, put, patch, delete, resource, slash orders
+      probe: Which addresses would there be, and which methods?
+    - say: Returns the right status codes and errors that help
+      claim: The API returns meaningful status codes and clear error messages.
+      hear: status code, 404, 400, 422, 201, error message
+      probe: I send you an order without an address. What do I get back?
+    - say: Pages through long lists
+      claim: Long lists are returned in pages.
+      hear: pagination, page, cursor, limit, offset, filter
+      probe: A customer has twelve thousand orders. What does the list return?
+    - say: Checks who may see what
+      claim: The API checks that a user can only read their own orders.
+      hear: authentication, authorization, token, permission, own orders, access
+      probe: What stops me from reading the order of somebody else by changing the number in the address?
+    - say: Can change without breaking anybody
+      claim: Changes to the API must not break existing clients, for example through versions.
+      hear: version, backwards compatible, breaking change, deprecate, v1
+      probe: In a year you have to change it. What happens to the apps that already use it?
+  strong: >
+    I start from the things, not from the screens: orders and order items. GET on orders gives me a list, POST creates one, PATCH changes one. Lists come in pages with a cursor, because somebody will have
+    twelve thousand orders. If I forget the address, I get a 422 that names the field, not just "bad request". Every request is checked twice: who are you, and is this
+    order yours, otherwise I could read all orders by counting up the number. I only ever add fields, and when something has to go I announce it, keep the old version for a while and
+    see who still calls it. What makes it pleasant is that after two calls you can guess the third.
+
+- id: be-secrets
+  topic: Security
+  level: 1
+  ask: How do you store the passwords of your users, and what else do you do to keep their accounts safe?
+  points:
+    - say: Hashes with a slow algorithm, never encrypts
+      claim: Passwords are hashed with bcrypt, scrypt or Argon2.
+      hear: hash, bcrypt, argon, scrypt, not plain text, never encrypt
+      probe: Why not simply use a fast hash like SHA two fifty six?
+    - say: Gives every password its own salt
+      claim: Each password gets its own random salt.
+      hear: salt, random, rainbow table, unique
+      probe: Two users have the same password. Do they have the same entry in the database?
+    - say: Slows down guessing
+      claim: The number of login attempts is limited.
+      hear: rate limit, attempts, lock, captcha, brute force, throttle
+      probe: Somebody tries ten thousand passwords for one account. What happens?
+    - say: Offers a second factor
+      claim: Users can turn on two factor authentication or passkeys.
+      hear: two factor, second factor, 2fa, mfa, passkey, authenticator
+      probe: And if the password is already known to somebody else?
+    - say: Takes care of sessions
+      claim: Sessions are kept in secure cookies and end when the user changes the password.
+      hear: session, cookie, http only, expire, logout, token, revoke
+      probe: The user changes the password because the phone was stolen. What happens to the phone?
+  strong: >
+    I never store a password, only a hash of it, made with Argon2 or bcrypt. They are slow on purpose, so somebody who steals the table cannot try billions of guesses a second, which a fast hash would allow. Each
+    password has its own salt, so two people with the same password have different entries. On the login I limit the attempts per account and per address, and I offer passkeys or a
+    second factor, because many passwords are already known from other leaks. The session lives in a cookie that scripts cannot read. If the user changes the password, all other
+    sessions end at once, so the stolen phone is out.
+
+- id: be-monitor
+  topic: Operations
+  level: 2
+  ask: It is three in the morning and your phone says the service is slow. Walk me through your next fifteen minutes.
+  points:
+    - say: Finds out how many people are hurt
+      claim: The speaker first checks how many users are affected and how badly.
+      hear: impact, affected, how many, users, severity, scope
+      probe: How do you decide whether this can wait until morning?
+    - say: Stops the damage before looking for the cause
+      claim: The speaker first makes the service work again, for example by rolling back.
+      hear: roll back, rollback, restart, mitigate, feature flag, scale
+      probe: You do not know the cause yet, and customers are waiting. What can you already do?
+    - say: Looks at what changed
+      claim: The speaker looks at recent deployments or changes.
+      hear: deploy, release, changed, recent, configuration
+      probe: Where do you look first?
+    - say: Works from metrics and logs, not from guesses
+      claim: The speaker uses metrics, logs or traces to find the slow part.
+      hear: metrics, logs, dashboard, latency, trace, cpu, connections
+      probe: Which numbers do you have open on your screen?
+    - say: Tells the others, and writes it down afterwards
+      claim: The speaker informs the team and writes a report about what happened.
+      hear: status page, inform, tell, post mortem, postmortem, write, team
+      probe: Who hears from you that night, and what happens the next day?
+  strong: >
+    First I look at how bad it is: is it slow for everybody or for one customer, and are orders still going through? If people cannot pay, I wake somebody up and we write one line on the status page. Then I ask what changed. If there
+    was a release an hour ago, I roll it back before I understand it, because the customers do not care about the cause. If nothing changed, I follow the time through the metrics: is it our code, the database or
+    another service? Usually it is something boring like all database connections being in use. When it works again I write down what I saw with the times, and the next day we talk about
+    how we could have noticed it earlier.
+
+- id: be-scale
+  topic: System design
+  level: 3
+  ask: Design a service that shortens links, like the ones you see in text messages. It should handle a hundred million links. Where do you start?
+  points:
+    - say: Asks about the numbers and the needs first
+      claim: The speaker first asks how many requests there are or what the service must do.
+      hear: how many, requests per second, read, write, ratio, requirements, assume
+      probe: Before you draw anything, what would you want to know from me?
+    - say: Makes short codes without collisions
+      claim: The short code comes from a counter or random characters, and collisions are avoided.
+      hear: base 62, counter, random, collision, unique, hash, characters
+      probe: How do you make the short code, and what if two links get the same one?
+    - say: Uses that there are far more reads than writes
+      claim: Most requests are reads, so popular links come from a cache.
+      hear: cache, read heavy, redis, cdn, popular
+      probe: One link is in a message to five million people. What happens?
+    - say: Chooses a simple store and says why
+      claim: The links are stored in a key value store or a database table with the code as the key.
+      hear: key value, table, primary key, postgres, dynamo, shard, partition
+      probe: What does the table look like?
+    - say: Thinks about abuse and links that end
+      claim: The service has to deal with spam, harmful links or links that expire.
+      hear: spam, abuse, phishing, malicious, expire, expiry, block
+      probe: What would people use this for that you would not like?
+  strong: >
+    I would first ask how many links are made and how many are opened. Let me assume a hundred opens for each new link, so reading has to be fast and writing may be a bit slower. For the code I take a counter and write
+    it with letters and digits. Seven characters give me more than three thousand billion codes, and a counter never collides. People could guess the next link, so I shuffle the bits. The table is
+    simple: the code is the key, plus the address, the owner and the end date. One database holds a hundred million rows without trouble. The popular links sit in a cache, because one
+    message can go to millions of people in a minute. The part that people forget is abuse: I check new links against lists of harmful sites and I need a way to switch one off within seconds.
+
+- id: be-test
+  topic: Quality
+  level: 1
+  ask: How do you decide what to test, and what kind of tests do you write for a backend?
+  points:
+    - say: Tests what would hurt most first
+      claim: The speaker tests the most important or risky parts first, such as payments.
+      hear: important, critical, risk, business logic, payment, break
+      probe: You have one day for tests. What gets them?
+    - say: Knows the different kinds and their price
+      claim: There are unit tests, integration tests and end to end tests, and they differ in speed.
+      hear: unit test, integration test, end to end, fast, slow, pyramid
+      probe: What do you test with a real database, and what without?
+    - say: Checks the unhappy cases
+      claim: The speaker tests errors and edge cases, not only the normal case.
+      hear: edge case, error, invalid, empty, failure, unhappy
+      probe: Which cases do people usually forget?
+    - say: Runs them on every change
+      claim: The tests run automatically on every change before it is merged.
+      hear: ci, pipeline, automatically, pull request, every commit, merge
+      probe: When do these tests run?
+  strong: >
+    I ask myself what would hurt most if it broke, and that gets tests first: money, permissions and anything that deletes data. Rules without a database, like how a discount is calculated, get many small fast tests. For the API I
+    start a real database and send real requests, because most of my mistakes were in the SQL and not in the logic. Then a handful of tests go through the whole product. I spend more time on
+    the odd cases than on the normal one: an empty cart, the same request twice, somebody who is not allowed. All of it runs on every pull request, in a few minutes, otherwise people stop waiting for it.
+
+- id: be-microservices
+  topic: Architecture
+  level: 3
+  ask: Your company has one large application, and somebody says you should split it into microservices. What do you say?
+  points:
+    - say: Asks which problem it should solve
+      claim: The speaker asks what problem the split should solve.
+      hear: why, which problem, what problem, reason, pain, goal
+      probe: What would you want to hear before you say yes?
+    - say: Names the price
+      claim: Microservices bring network failures, more operations work and harder debugging.
+      hear: network, latency, complexity, deploy, debugging, operations, overhead
+      probe: What gets harder on the day after you split it?
+    - say: Talks about data that belonged together
+      claim: When the data is split between services, there are no simple transactions across them any more.
+      hear: transaction, consistency, eventual, own database, saga, join
+      probe: Orders and stock are in two services now. How do you keep them in step?
+    - say: Suggests clear modules first
+      claim: The speaker first separates the application into modules, or takes out one service at a time.
+      hear: module, modular, boundaries, one at a time, gradually, strangler
+      probe: Is there something in between one large application and twenty small ones?
+    - say: Knows when it is right
+      claim: Separate services make sense when teams need to release independently or parts need to scale differently.
+      hear: teams, independent, scale, release, ownership
+      probe: When would you say yes right away?
+  strong: >
+    I would ask what hurts today. If releases are slow because sixty people work in one code base, that is a good reason. If the code is messy, splitting it gives us messy code with a network in between. The price is real: calls can fail, one request
+    goes through five logs, and orders and stock no longer change in one transaction. So I would first draw clear borders inside the application, where a module may only talk to another one through its interface. When one
+    of them needs its own release rhythm or ten times the servers, we take out that one, and learn from it before we do the next.

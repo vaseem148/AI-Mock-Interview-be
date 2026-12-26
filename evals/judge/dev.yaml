@@ -1,0 +1,225 @@
+# Spoken answers, labelled by hand: which points of the question does the answer make?
+# The thresholds of the judge were chosen on this file. The numbers in the README come from heldout.yaml.
+
+- q: be-slow-query
+  covers: [1, 2]
+  says: >
+    Okay so um first I would run explain on it, I mean explain analyze, and see what it is doing, whether it goes over the whole table. And mostly
+    it is a missing index, so I would add an index on the column that we use in the where clause. Yeah, and then it should be fast.
+- q: be-slow-query
+  covers: []
+  says: >
+    Uh, eight seconds is really slow. I would tell the team about it, and maybe we need a bigger server, like more memory, more CPU. In my last
+    company we had the same problem and we moved to a bigger machine and it was okay after that.
+- q: be-slow-query
+  covers: [2, 3, 5]
+  says: >
+    I would put an index on customer id and created at, because we filter by the customer and we sort by the date. But, um, you should not put an index on
+    everything, because then every insert gets slower, the database has to write the index also. In our case the query went from eight seconds to
+    forty milliseconds, I checked it before and after with the same parameters.
+
+- q: be-idempotent
+  covers: [1, 3]
+  says: >
+    So the app should send, um, like a unique id with the payment, the same id if it tries again. Then the server sees okay, I already know this id, and it
+    just gives back the response from the first time and doesn't charge the card again.
+- q: be-idempotent
+  covers: []
+  says: >
+    I would disable the button after the first click so the user can't press it again, and show a loading spinner. And, uh, maybe show a message
+    please do not refresh the page.
+- q: be-idempotent
+  covers: [2, 4]
+  says: >
+    There is one table with the payments and there is a unique constraint on the order number, so if a second insert comes for the same order the database
+    throws an error, so it can't happen. And when Stripe does not answer us we leave it as pending, and there is a job every minute that asks Stripe what happened with it.
+
+- q: be-cache
+  covers: [1, 4]
+  says: >
+    The main problem is that the data gets old. So somebody changes the price and the cache still has the old one. We used a TTL of sixty seconds, and also we deleted
+    the key when the product was updated. And what else, um, Redis can go down, and then the page should still work, it just goes to the database directly.
+- q: be-cache
+  covers: [2, 5]
+  says: >
+    One thing I have seen is when a hot key expires, then all the requests go to the database in the same moment and the database falls over. So you need a lock so
+    that only one of them loads it again. And I would look at the hit ratio, we had about ninety five percent, if it's low then the cache is useless.
+- q: be-cache
+  covers: []
+  says: >
+    I would use Redis for this. Redis is very fast because it keeps everything in memory. It is a key value store, and you can store strings and lists and
+    hashes. We used Redis in my last project and it was really good.
+
+- q: be-queue
+  covers: [1, 2]
+  says: >
+    For example when someone signs up we send a welcome email, and the user doesn't need to wait for that, so I put it in a queue and a worker sends it. You have to be careful
+    because the same message can come two times, so the worker has to check if it already did that one.
+- q: be-queue
+  covers: [3, 4]
+  says: >
+    So if a job fails we try it again, three times, and after that it goes to the dead letter queue and someone has to look at it. And we had an alert
+    in Grafana when there were more than a thousand messages waiting, because then the workers are too slow.
+- q: be-queue
+  covers: [1]
+  says: >
+    I know Kafka and RabbitMQ. Um, with Kafka you have topics and partitions and consumer groups. I would use it for things that take long, like making a PDF, so
+    the request can return quickly. And Kafka is good for high throughput.
+
+- q: be-race
+  covers: [1, 2]
+  says: >
+    This is a race condition. Both of them check, okay the seat is free, and then both of them write. So I would do it in one transaction with select for update, so the row is locked
+    and the second one has to wait until the first one is done.
+- q: be-race
+  covers: [4]
+  says: >
+    Like the cinema websites do it, when you pick a seat it's yours for ten minutes and there is a timer, and if you don't pay in that time then other people can
+    take it again.
+- q: be-race
+  covers: []
+  says: >
+    I think that happens very rarely, because it has to be the same millisecond. I would refresh the page every few seconds so people see the new state, and
+    if it happens the support can call the customer.
+
+- q: be-transaction
+  covers: [1, 2]
+  says: >
+    A transaction means either everything is done or nothing. So for example if I send you money, it takes it from my account and puts it in your account, and if the second step fails then
+    the first one is also taken back.
+- q: be-transaction
+  covers: [1]
+  says: >
+    It's um ACID. Atomicity, consistency, isolation and durability. So you begin it, and you commit or you roll back if there is an error, so you never have half of it saved.
+- q: be-transaction
+  covers: [3, 4]
+  says: >
+    While my transaction is still open the others still see the old values, that depends on the isolation level, with read committed they see it only when I commit. And they should be
+    quick, you should not keep it open for long, because the rows are locked and everyone else waits.
+
+- q: be-rest
+  covers: [1, 3]
+  says: >
+    I would have slash orders, and you do a GET to get all the orders and a POST to create a new one, and then slash orders slash id for one of them. And for the list I would give
+    twenty at a time with a next page link.
+- q: be-rest
+  covers: [2, 4]
+  says: >
+    Important is that when something is wrong the client gets a proper answer, like four hundred with a message which field is missing and not just a five hundred. And of course every request
+    has a token, and I check that this order belongs to this user, otherwise you get a four oh four.
+- q: be-rest
+  covers: []
+  says: >
+    I would use GraphQL, because it's more modern than REST. With Apollo you can set it up really quickly, and the front end people like it, and there is a playground where you
+    can try things out.
+
+- q: be-secrets
+  covers: [1, 2]
+  says: >
+    You never store the password itself. You hash it with bcrypt, and there is a salt, a random one for each user, so if two people have the same password
+    you can't see it in the table.
+- q: be-secrets
+  covers: [3, 4]
+  says: >
+    After five wrong attempts we block the login for some minutes, so nobody can just try all the passwords. And we have, um, you can turn on the authenticator app so you need
+    a code from your phone as well.
+- q: be-secrets
+  covers: []
+  says: >
+    I would encrypt the passwords with AES and keep the key in the environment variables, so that only the server can decrypt them when the user logs in. And we use HTTPS everywhere.
+
+- q: be-monitor
+  covers: [2, 3]
+  says: >
+    I would first look what was deployed yesterday, because most of the time it's the last release. And then I roll that back, even if I'm not sure, just so that it works again, and
+    I look for the real reason in the morning.
+- q: be-monitor
+  covers: [1, 4]
+  says: >
+    First I want to know, is it for everyone or only for some customers, and is the checkout still working. Then I open the dashboard and look at the response times and the CPU of the database
+    and, uh, how many connections are open, and I check the logs for errors.
+- q: be-monitor
+  covers: [5]
+  says: >
+    I would call my team lead, because I think it's important that people know about it. And after it's fixed we sit together and write down what happened and what we learn from it.
+
+- q: be-scale
+  covers: [2, 3]
+  says: >
+    So I need a short code, I would take a number that counts up and turn it into base sixty two so it's letters and numbers, that way you never get the same one twice. And because everyone only reads the links, I'd put
+    Redis in front with the most clicked ones.
+- q: be-scale
+  covers: [1, 4]
+  says: >
+    Can I ask first, how many clicks per second do we expect? Okay. Then I would say, it's one table, with the short code as primary key and the long address and the date. Postgres can do that easily, a hundred million rows
+    is not so much.
+- q: be-scale
+  covers: []
+  says: >
+    I would use Kubernetes with many pods and a load balancer in front, so it can scale automatically. And we need microservices, one for the users and one for the links, and
+    a CI/CD pipeline.
+
+- q: be-test
+  covers: [1, 3]
+  says: >
+    I start with the things that would be really bad if they break, like the payment. And I don't only test when it works, I test also when the input is empty, or the card is declined, these
+    kind of cases.
+- q: be-test
+  covers: [2, 4]
+  says: >
+    We have unit tests, they are quick, a few seconds, and integration tests with a real Postgres in Docker, they take longer. And everything runs in GitHub Actions on every pull request, and you can't merge
+    when it's red.
+- q: be-test
+  covers: []
+  says: >
+    I try to have a hundred percent coverage. We used Jest and we also had a QA team, they tested everything by hand before the release, that was very helpful.
+
+- q: be-microservices
+  covers: [1, 2]
+  says: >
+    I would ask them why. What is the problem right now? Because with microservices everything gets more complicated, you have the network in between, you have to deploy ten things and not
+    one, and when there is a bug you have to look in five places.
+- q: be-microservices
+  covers: [4, 5]
+  says: >
+    Maybe you don't need it for the whole thing. You can start with the one part that needs it, and take that out, and leave the rest like it is. For us it made sense for the image processing, because that needed
+    many more servers than the rest.
+- q: be-microservices
+  covers: []
+  says: >
+    I think that's a good idea, microservices are the modern way. Netflix does it, Amazon does it. Everybody can use the language they like. I would start right away with
+    Docker and Kubernetes.
+
+- q: st-conflict
+  covers: [1, 3, 4]
+  says: >
+    Um, so there was my manager, he wanted to launch on Friday, and I thought it's too risky because we had two open bugs. So I showed him the two bugs on my screen and I proposed that we launch on Monday. And in the
+    end we did that, we launched on Monday and it went fine.
+- q: st-conflict
+  covers: []
+  says: >
+    I'm a very calm person, so I normally don't have conflicts. I think communication is really important in a team, and everybody should respect each other. We are all adults.
+- q: st-failure
+  covers: [1, 2]
+  says: >
+    I once forgot to renew the certificate of our shop, that was my job. And then on Saturday morning the whole shop was down for three hours, nobody could buy anything, and it was the week before Christmas.
+- q: st-failure
+  covers: [1, 3, 4]
+  says: >
+    My mistake was that I pushed to the main branch without a review. I rolled it back right away, and I wrote to the team what I did. And since then the branch is protected, so nobody can push without a second person.
+- q: st-proud
+  covers: [1, 3, 4]
+  says: >
+    I built the export for our accounting. I did it alone, from the first talk to the last test, and it saves the two people there about six hours every month.
+- q: st-proud
+  covers: [1]
+  says: >
+    We did a big migration to the cloud. We were a really good team and we worked very hard, also on weekends, and it was a great experience for all of us.
+- q: st-intro
+  covers: [1, 3]
+  says: >
+    So I'm Karthik, I'm a data analyst, I studied statistics in Chennai, and at the moment I'm looking for something with more responsibility, that's why I applied here.
+- q: st-deadline
+  covers: [1, 2, 4]
+  says: >
+    We had four weeks for the new shop and there was way too much on the list. I asked what the shop needs to sell something, so the cart, the payment, and the rest, like the reviews, we left out. We launched on the day and the reviews came a month later.

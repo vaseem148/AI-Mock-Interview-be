@@ -1,0 +1,209 @@
+# Data analyst.
+
+- id: da-drop
+  topic: Investigation
+  level: 2
+  ask: On Monday morning the dashboard says that sales fell by thirty percent last week. Your manager is nervous. What do you do?
+  points:
+    - say: Checks the data before believing it
+      claim: The speaker first checks whether the data is complete and correct.
+      hear: tracking, data is, pipeline, missing, broken, complete, correct, bug, loaded, wrong
+      probe: Before you look for a reason, how do you know that the number is right?
+    - say: Compares with the right period
+      claim: The speaker compares with the same week of last year or looks at holidays and seasons.
+      hear: last year, holiday, season, compare, same week, usual, weekend, trend
+      probe: Thirty percent compared with what?
+    - say: Cuts the number into parts
+      claim: The speaker splits the sales by region, product, channel or device to find where the drop is.
+      hear: region, country, product, channel, segment, device, split, break down, by
+      probe: Did it fall everywhere, or only in one place?
+    - say: Looks at the steps before a sale
+      claim: The speaker checks if there were fewer visitors, fewer orders or smaller orders.
+      hear: visitors, traffic, conversion, basket, orders, funnel, average, checkout
+      probe: Were there fewer people, or did the same people buy less?
+    - say: Tells the manager early what is known
+      claim: The speaker gives the manager a short update with what is known and what is not.
+      hear: tell, update, manager, explain, know so far, afternoon, message, report
+      probe: What do you say to your manager in the first hour?
+  strong: >
+    Before I look for a reason I check the number itself. Did all days arrive, did anybody change the tracking? In my last job half of these drops were a broken import. Then I ask, thirty percent compared with what? If the week before had a sale in it, that is no drop. When it is real, I cut it up: by country, by channel, by
+    device. A drop is nearly never everywhere. Then I go backwards from the sale. Fewer visitors, or the same visitors and fewer orders, or smaller orders? That tells me whether to call marketing or the developers. And I write to my manager after half an hour, not at the end of the day: the number is real, it is only the app, only Android, I know more by two o'clock.
+
+- id: da-join
+  topic: SQL
+  level: 1
+  ask: You join the customers with their orders, and suddenly the total revenue is too high. What happened?
+  points:
+    - say: Explains that rows were multiplied
+      claim: The join created duplicate rows because one row matched several rows in the other table.
+      hear: duplicate, multiplied, several rows, one to many, twice, more than once, multiple
+      probe: How can a join make a number bigger?
+    - say: Checks by counting rows
+      claim: The speaker counts the rows before and after the join.
+      hear: count, rows before, distinct, compare, how many rows, check
+      probe: How would you prove that this is the reason?
+    - say: Adds up first and joins later
+      claim: The speaker aggregates the orders before the join.
+      hear: aggregate, group by, sum first, before the join, subquery, cte, with
+      probe: How do you write it so that it cannot happen?
+    - say: Knows what an inner join and a left join leave out
+      claim: An inner join drops customers without orders and a left join keeps them.
+      hear: left join, inner join, without orders, null, keeps, drops, missing
+      probe: And what about customers who never ordered anything?
+  strong: >
+    That is nearly always a join that multiplies rows. One customer has two addresses, I join the addresses as well, and now each order is there twice and is added up twice. I check it with a simple count: how many rows did I have before the join, and how many after it? If the number grows I have found it. The fix is not to write distinct on
+    top, that only hides it. I add up the orders per customer first, in a separate step, so there is exactly one row for each customer, and then I join. I also think about who gets lost. With an inner join the customers without an order disappear, and then the average is too high. For that question I need a left join.
+
+- id: da-abtest
+  topic: Experiments
+  level: 2
+  ask: The team tested a green button against a blue one. After two days green is ahead by eight percent, and they want to stop the test. What do you tell them?
+  points:
+    - say: Two days are too short
+      claim: The test ran too short and should cover at least a full week or the planned time.
+      hear: too early, two days, week, weekend, longer, planned, stop early, peeking
+      probe: What is the problem with two days?
+    - say: Asks how many people saw it
+      claim: The speaker asks for the sample size or whether the difference could be chance.
+      hear: sample size, how many, chance, random, significant, significance, users, noise
+      probe: Eight percent of how many?
+    - say: Explains uncertainty in simple words
+      claim: The speaker explains the uncertainty, for example with a confidence interval or a comparison.
+      hear: confidence interval, range, coin, between, uncertain, p value, probability, luck
+      probe: How do you explain that to a designer who has never heard of statistics?
+    - say: Looks at what else could get worse
+      claim: The speaker looks at other numbers too, such as returns, revenue or cancellations.
+      hear: revenue, returns, refund, other metrics, guardrail, long term, cancel, side effect
+      probe: More people click. Is that already good news?
+    - say: Says what to do now
+      claim: The speaker recommends a clear next step.
+      hear: let it run, until, recommend, i would, then decide, wait, continue
+      probe: So what do we do today?
+  strong: >
+    I would ask them to let it run, and I would say why in one sentence: if you throw a coin twenty times, you will often see twelve heads, and that does not make it a better coin. Two days also means no weekend, and people buy differently on a Sunday. How many people have seen it? If we have three hundred on each side, eight percent is about two dozen clicks, and that
+    can turn around tomorrow. Before the test we should have written down how many we need, so let us do that now. My guess is two full weeks. And I want to look at orders, not only at clicks, because a button can get more clicks and the same number of sales. If it still leads after that, we take the green one, and nobody has to argue.
+
+- id: da-explain
+  topic: Communication
+  level: 1
+  ask: Explain to me, as if I had never heard of it, what a median is and when you would use it instead of the average.
+  points:
+    - say: Explains the median in simple words
+      claim: The median is the value in the middle when everything is sorted.
+      hear: middle, sorted, in order, half, line up, in a row
+      probe: How would you find the median of nine people's heights?
+    - say: Says why the average can mislead
+      claim: The average is pulled up or down by a few extreme values.
+      hear: outlier, extreme, pulled, billionaire, one very, a few, skewed, high
+      probe: What does one very big number do to the average?
+    - say: Gives an example from life
+      claim: The speaker gives an example such as salaries, house prices or waiting times.
+      hear: salary, salaries, income, house price, waiting, delivery, rent, example
+      probe: Do you have an example?
+    - say: Says when the average is right
+      claim: The average is useful when the total matters.
+      hear: total, sum, budget, average is, when, planning, evenly
+      probe: And when would you still take the average?
+  strong: >
+    Imagine that everybody in this room stands in a line, from the lowest salary to the highest. The person in the middle has the median salary. Half of us earn less, half earn more. Now a billionaire walks in. The average jumps to several million, and it describes nobody in the room. The median moves by one person. So for salaries, rents or waiting times I take the median,
+    because there are always a few extreme ones. I take the average when the total matters. If I plan the budget for a hundred deliveries, I need the average cost, because the expensive ones have to be paid too. Often I show both, and if they are far apart, that is already the first finding.
+
+- id: da-metric
+  topic: Measuring
+  level: 2
+  ask: A new app for language learning asks you for one number that tells them every week how they are doing. Which one do you suggest?
+  points:
+    - say: Picks one and defines it exactly
+      claim: The speaker chooses one metric and says exactly how it is counted.
+      hear: active, per week, number of, users who, lessons, finished, define, at least
+      probe: How exactly do you count that?
+    - say: Connects it with what people get out of it
+      claim: The metric shows that people really learn or get value from the app.
+      hear: learn, value, benefit, really, progress, goal, useful, come back
+      probe: Can that number go up while nobody learns anything?
+    - say: Turns down vanity numbers
+      claim: Downloads or registered users are not a good metric.
+      hear: downloads, registered, sign ups, signups, vanity, installs, only grows, total
+      probe: Why not simply the number of downloads?
+    - say: Says how it could be gamed
+      claim: The speaker sees how the metric can be misleading and adds a second number.
+      hear: game, cheat, second, guardrail, also, misleading, trick, reminder, balance
+      probe: How would a clever team push that number without helping anybody?
+  strong: >
+    I would take the number of people who finished lessons on at least three different days in the last week. Three days, because learning a language works by repeating, and somebody who does ten lessons on Sunday has forgotten them by Friday. Finished, because opening the app is not learning. I would not take downloads. That number only ever goes up, and everybody feels good while the people
+    leave through the back door. Of course you can push my number too: make the lessons shorter and send three reminders a day. So I would put a second one next to it, how many people still remember the words of the lesson after thirty days. If the first goes up and the second goes down, we are fooling ourselves.
+
+- id: da-missing
+  topic: Data quality
+  level: 2
+  ask: In a survey with five thousand answers, a third of the people left the field for their age empty. What do you do with them?
+  points:
+    - say: Asks why it is missing
+      claim: The speaker asks why the values are missing and whether there is a pattern.
+      hear: why, reason, pattern, random, who, optional, technical, certain group
+      probe: Who are these people, do you think?
+    - say: Does not simply throw them away
+      claim: Deleting these rows can distort the result.
+      hear: bias, distort, throw away, delete, remove, drop, lose
+      probe: What happens if you just delete them?
+    - say: Names a way to work with it
+      claim: The speaker suggests a separate group for unknown, an estimate or weighting.
+      hear: unknown, separate, category, impute, estimate, median, weight, group
+      probe: What could you do so that you can still use the answers?
+    - say: Writes it openly into the result
+      claim: The speaker says in the report how many values are missing.
+      hear: report, say, mention, footnote, transparent, note, document, tell
+      probe: What does the reader of your report get to know about it?
+  strong: >
+    First I want to know why it is empty. Was the field missing in the app version for two weeks? Then it is an accident and does not hurt much. Or do older people prefer not to say it? Then the gap itself means something, and if I delete these rows I delete the older people. I check that with what I do have: do the ones without an age answer the other questions differently? If
+    not, I use everybody for the questions where age does not matter, and only the two thirds where it does. If they do differ, I keep them as a group of their own called "not given". I would not fill in an average age, that invents people. And under every chart by age there is one line: a third did not answer this question.
+
+- id: da-chart
+  topic: Communication
+  level: 1
+  ask: You have ten minutes with the head of the company and one chart. How do you prepare it?
+  points:
+    - say: Starts with the decision
+      claim: The speaker asks what the head of the company has to decide.
+      hear: decide, decision, question, need to know, what for, wants, action
+      probe: What does that person have to do with your chart?
+    - say: Writes the message above it
+      claim: The title of the chart says the conclusion.
+      hear: title, headline, message, conclusion, one sentence, takeaway, says
+      probe: What is written above the chart?
+    - say: Leaves things out
+      claim: The speaker keeps the chart simple and removes what is not needed.
+      hear: simple, remove, less, only, leave out, colour, color, clean, one line
+      probe: You have twelve lines in it. What do you do?
+    - say: Is ready for the next question
+      claim: The speaker prepares for questions, for example with details in the appendix.
+      hear: questions, appendix, backup, ask, prepared, details, source
+      probe: The first question is, "is that number right?" What do you say?
+  strong: >
+    I begin with the decision and not with the data. If the question is whether we open a second warehouse, the chart has to answer that and nothing else. I write the answer above it as a sentence: "From March on, one warehouse is not enough". Not "orders by month". Then I take away everything that does not help: the grid, eleven of the twelve lines, the
+    legend. One line is dark, the limit of the warehouse is a red line, and the point where they cross has a date. I show it to a colleague for five seconds and ask what they saw. And in my bag I have the page with the details, where the numbers come from and what happens if growth is only half as big, because that is the first thing I will be asked.
+
+- id: da-window
+  topic: SQL
+  level: 3
+  ask: You have a table with every order of every customer. How do you get, for each customer, the days between the first and the second order?
+  points:
+    - say: Numbers the orders of each customer
+      claim: The speaker uses a window function such as row number to number the orders of each customer by date.
+      hear: row_number, row number, window, partition by, rank, over, order by
+      probe: How do you find out which order is the second one?
+    - say: Gets both dates into one row
+      claim: The speaker puts the first and second date next to each other, for example with lag, lead or a join.
+      hear: lag, lead, self join, join, max case, pivot, next to, previous
+      probe: Now they are in two rows. How do you subtract them?
+    - say: Thinks of customers with one order only
+      claim: Customers with only one order have no second date and must be handled.
+      hear: only one, null, one order, never, no second, left join, exclude
+      probe: What comes out for somebody who ordered just once?
+    - say: Asks what is a second order
+      claim: The speaker thinks about edge cases such as two orders on the same day or cancelled orders.
+      hear: same day, cancelled, canceled, returned, time zone, duplicate, test orders, edge
+      probe: Two orders within five minutes. Do they count as two?
+  strong: >
+    I would use a window function. For each customer I sort the orders by date and number them, so partition by customer, order by the date. Then lead gives me the date of the next order in the same row. I keep only the rows with number one, and there I have the first date and the second date next to each other and can subtract them. People with one order get an
+    empty value, and I would not throw them away silently, because "sixty percent never came back" is probably more interesting than the average number of days. Before that I would ask two things: do cancelled orders count, and what about two orders in five minutes, because somebody forgot the milk. I would call that one order. And I would show the median, since a few people come back after three years.

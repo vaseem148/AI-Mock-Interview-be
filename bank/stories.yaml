@@ -1,0 +1,271 @@
+# Questions about what somebody did. Every track draws from them.
+#
+# skill   what the question is really about, in the story bank
+
+- id: st-conflict
+  topic: Working with others
+  skill: Disagreement
+  level: 1
+  ask: Tell me about a time when you disagreed with somebody you worked with. What did you do?
+  points:
+    - say: Names one real situation
+      claim: The speaker describes one particular disagreement with a colleague.
+      hear: colleague, manager, he wanted, she wanted, they wanted, wanted to, disagreed, thought
+      probe: Can you take me to one particular day? Who wanted what?
+    - say: Gives the other side fairly
+      claim: The speaker explains why the other person thought differently.
+      hear: because he, because she, because they, his reason, her reason, point of view, worried, understand
+      probe: What was the best argument the other person had?
+    - say: Says what they did themselves
+      claim: The speaker did something to solve the disagreement, such as talking in private or bringing data.
+      hear: i asked, i suggested, i showed, i talked, i proposed, we sat down, data, test
+      probe: And what did you do, you personally?
+    - say: Tells how it ended
+      claim: The speaker says how the disagreement ended.
+      hear: in the end, decided, agreed, we went with, result, finally, since then
+      probe: How did it end?
+    - say: Says what they learned
+      claim: The speaker learned something or would do something differently today.
+      hear: learned, next time, differently, now i, since then, today
+      probe: What would you do differently today?
+  strong: >
+    Last spring a colleague wanted to rewrite our payment page from scratch, and I wanted to repair it. We had argued about it in two meetings, with everybody watching. So I asked for half an hour, only the two
+    of us, and I started with a question: what are you most afraid of if we keep it? The answer was a good one. Nobody understood the old code any more, and three people had tried and given up. I suggested a
+    test. I take one week, and if I cannot get the first step clean in that week, we rewrite. I needed four days. We repaired it, it took a month and not three, and my colleague wrote half of it with me. What I learned is
+    not to argue in front of ten people. Now I ask for the half hour first.
+
+- id: st-failure
+  topic: Learning
+  skill: Failure
+  level: 1
+  ask: Tell me about something that went wrong, and that was your fault.
+  points:
+    - say: Names a real mistake
+      claim: The speaker describes a mistake that they made themselves.
+      hear: i made, i forgot, my mistake, my fault, i deleted, i did not, i didn't, i broke, i missed
+      probe: Which part of that was your own mistake?
+    - say: Says what it cost
+      claim: The speaker says what damage or trouble the mistake caused.
+      hear: customers, hours, down, late, lost, money, complained, delay, days
+      probe: Who noticed it, and how bad was it?
+    - say: Tells what they did right away
+      claim: The speaker did something to repair the damage.
+      hear: i told, i called, fixed, restored, apologised, apologized, i wrote, immediately, right away
+      probe: What did you do in the first hour?
+    - say: Changed something so it cannot happen again
+      claim: The speaker changed something so that the mistake does not happen again.
+      hear: since then, now we, checklist, test, automatic, rule, never again, always
+      probe: What is different today because of it?
+  strong: >
+    In my first year I ran a clean-up script on the wrong database, and it deleted the addresses of about four hundred customers. It was my mistake alone. I had two windows open and did not look which one I was in. I told my manager within
+    five minutes, before I knew whether I could repair it. That was the hardest part. Then we restored the table from the backup of the night. It took two hours, and eleven orders from that morning had to be typed in
+    again by hand, which I did. After that I made the window for the live system red, and I changed the script so that it only counts at first and asks for the number before it deletes. The team still uses it.
+
+- id: st-proud
+  topic: Results
+  skill: Achievement
+  level: 1
+  ask: What are you most proud of in your work so far?
+  points:
+    - say: Picks one thing and explains it simply
+      claim: The speaker describes one particular project or piece of work.
+      hear: project, built, app, feature, system, campaign, team, report
+      probe: If you had to choose just one thing, which one is it?
+    - say: Says what the problem was
+      claim: The speaker explains which problem existed before.
+      hear: problem, before, had to, was slow, by hand, took, nobody, used to
+      probe: What was it like before you started?
+    - say: Makes their own part clear
+      claim: The speaker says what they did personally.
+      hear: i built, i wrote, i designed, i led, i decided, my part, i did, i made
+      probe: You say "we". Which part was yours?
+    - say: Gives a result with a number
+      claim: The speaker gives a result with a number.
+      hear: percent, hours, minutes, users, customers, from, times, thousand, twice, half
+      probe: How do you know that it worked? Is there a number?
+  strong: >
+    The thing I am most proud of is small. In our warehouse people wrote the returns on paper and typed them in at the end of the day. It took about two hours every evening and there were mistakes in it. I stood next
+    to them for one afternoon and watched. Then I built a page for the phone where you scan the box and tap one of four reasons. I wrote it alone, in three weeks, and I changed it four times because the people told me what was
+    annoying. The two hours became ten minutes. And after a month the manager could see that a third of the returns had the same reason, a wrong size table, so they fixed the table. That is why I like it.
+
+- id: st-deadline
+  topic: Pressure
+  skill: Priorities
+  level: 2
+  ask: Tell me about a time when you could not finish everything that was planned. How did you decide what to leave out?
+  points:
+    - say: Describes the situation and the date
+      claim: The speaker describes a situation with too much work and a deadline.
+      hear: deadline, weeks, days, launch, too much, not enough time, friday, planned
+      probe: What was planned, and by when?
+    - say: Explains how they decided
+      claim: The speaker explains by what criterion they chose what to do first.
+      hear: most important, customers, value, risk, without, must have, asked, because
+      probe: How did you decide what goes and what stays?
+    - say: Spoke up early
+      claim: The speaker told the others early that not everything would be finished.
+      hear: told, said, early, manager, customer, talked, warned, showed
+      probe: When did you tell the others, and how did they take it?
+    - say: Tells the result
+      claim: The speaker says what was delivered in the end.
+      hear: in the end, delivered, launched, on time, later, result, happy
+      probe: What was finished on the day, and what happened to the rest?
+  strong: >
+    We had promised a customer a booking page for the first of June, and three weeks before that I saw that we needed five. I made a list of everything that was left and asked one question for each line: can somebody book a room without it? Out of fourteen
+    things, six were needed. I went to the customer with that list the same day, not in the last week. They were not happy, but they changed only one line, they wanted the invoice as well. We went live on the first of June with seven things. The
+    rest came in the four weeks after that, and two of them were never built, because nobody asked for them any more.
+
+- id: st-unclear
+  topic: Working alone
+  skill: Uncertainty
+  level: 2
+  ask: Tell me about a task where nobody could tell you exactly what was wanted. How did you start?
+  points:
+    - say: Says what was unclear
+      claim: The speaker describes a task whose goal was not clear.
+      hear: unclear, vague, nobody knew, no idea, only said, not clear, just told
+      probe: What exactly did you know on the first day, and what not?
+    - say: Went to find out
+      claim: The speaker asked people or looked at data to find out what was needed.
+      hear: asked, talked to, watched, looked at, interviews, users, questions, data
+      probe: Who did you ask?
+    - say: Tried something small first
+      claim: The speaker made a small first version and showed it to somebody.
+      hear: prototype, first version, sketch, draft, small, showed, demo, feedback
+      probe: What was the first thing you could show somebody?
+    - say: Says where it led
+      claim: The speaker says what the result was.
+      hear: in the end, result, now, use it, turned out, became, finally
+      probe: What came out of it?
+  strong: >
+    My manager once told me, "we need a dashboard for the support team", and then went on holiday for two weeks. I did not know which numbers, or for whom. So I sat with two people from support for one morning and wrote down every question they asked
+    out loud. It turned out that nobody wanted a dashboard. They wanted to know which customers had been waiting for more than a day. I drew that on paper, showed it to them the same afternoon, and changed it twice. The first version was a list, only that, and
+    it was finished in four days. When my manager came back the team was using it, and the dashboard was never mentioned again.
+
+- id: st-lead
+  topic: Leading
+  skill: Leadership
+  level: 3
+  ask: Tell me about a time when you had to convince a group of people who did not report to you.
+  points:
+    - say: Says who had to be convinced, and of what
+      claim: The speaker wanted a group of people to change something or to agree.
+      hear: teams, other team, convince, wanted them, agree, change, department
+      probe: Who were these people, and what did you want from them?
+    - say: Found out what mattered to them
+      claim: The speaker found out what the others needed or were worried about.
+      hear: worried, afraid, asked them, listened, their problem, why not, concerns, for them
+      probe: Why were they against it?
+    - say: Used proof, not position
+      claim: The speaker convinced them with an example, a trial or numbers.
+      hear: trial, pilot, example, showed, numbers, data, demo, one team, first
+      probe: What changed their minds in the end?
+    - say: Gives the result
+      claim: The speaker says how many joined in or what changed.
+      hear: in the end, all, teams, months, percent, now, result, still
+      probe: How many of them really did it, half a year later?
+  strong: >
+    Six teams wrote their error messages in six different ways, and our support could not search them. I was in one of these teams and had no say over the other five. I first asked each of them why they did it their way. Two were afraid of the work, one had
+    a good reason that I had not known. So I changed my proposal, and then I did it only in my own team, for one month. Afterwards I showed one slide: support needed eleven minutes for one of our problems and twenty-six for the others. I offered to make
+    the change myself in the first team that wanted it. Two said yes that day. After four months it was five out of six, and the last one had the good reason, so we left it.
+
+- id: st-feedback
+  topic: Learning
+  skill: Taking criticism
+  level: 1
+  ask: What is the most useful criticism you ever got, and what did you do with it?
+  points:
+    - say: Says plainly what was criticised
+      claim: The speaker says what somebody criticised about them.
+      hear: told me, said that i, criticised, criticized, feedback, too, not enough, never
+      probe: What were the exact words, as far as you remember?
+    - say: Admits what was true about it
+      claim: The speaker accepts that the criticism was right.
+      hear: was right, true, at first, hurt, i saw, i realised, i realized, had not noticed
+      probe: Did you agree with it at that moment?
+    - say: Changed something concrete
+      claim: The speaker changed their behaviour because of the criticism.
+      hear: since then, now i, started, i began, changed, every, before i
+      probe: What do you do differently since then?
+    - say: Shows that it worked
+      claim: The speaker noticed an effect of the change.
+      hear: later, told me, better, faster, noticed, fewer, less, months
+      probe: How do you know that it got better?
+  strong: >
+    A designer once told me, "when I show you something, you tell me what is wrong in the first ten seconds, and then I stop listening". That hurt, because I thought I was being helpful. But it was true, I went back through my comments and nearly all of them began with a
+    problem. Since then I ask two questions before I say anything: what are you trying to do, and what are you unsure about? It is a small thing. After a few weeks the same designer started to show me things earlier, when they were still rough, and we threw away far less finished work.
+
+- id: st-why-leave
+  topic: Motivation
+  skill: Motivation
+  level: 1
+  ask: Why do you want this job, and why now?
+  points:
+    - say: Says something about this job, not about any job
+      claim: The speaker names something particular about this company or this role.
+      hear: your, this role, this company, this team, product, i saw, i read, i use
+      probe: What do we do that others in this field do not?
+    - say: Connects it with something they have done
+      claim: The speaker connects the job with their own experience.
+      hear: i have, i did, my last, experience, worked, built, years, already
+      probe: Which part of the work have you done before?
+    - say: Says what they want to learn or reach
+      claim: The speaker says what they want to learn or do next.
+      hear: want to, learn, next, grow, would like, looking for, bigger, more
+      probe: What do you want to be able to do in two years that you cannot do now?
+    - say: Speaks well of the last place
+      claim: The speaker gives a reason for leaving without blaming others.
+      hear: learned a lot, good team, finished, but, no longer, grateful, enough, time
+      probe: And why not stay where you are?
+  strong: >
+    I have built internal tools for three years, for about sixty people, and I knew all of them by name. I liked that. But I have never built something for people I cannot ask. Your product is used by small shops in nine countries, and I read
+    in your job advertisement that every engineer answers support questions for one day a month. That is what made me write to you, because the best things I built started with watching somebody struggle. I would like to learn how you do that when there are thirty
+    thousand of them. My last team was good to me, and the big project there was finished in autumn, so it is a fair moment to go.
+
+- id: st-intro
+  topic: Introduction
+  skill: Introduction
+  level: 1
+  ask: Please introduce yourself. Who are you, and what have you been doing?
+  points:
+    - say: Says in one sentence what they do
+      claim: The speaker says what their job, profession or field of study is.
+      hear: i am a, i'm a, developer, engineer, analyst, student, manager, designer, studied, work as
+      probe: If you had only one sentence, how would you describe what you do?
+    - say: Gives one piece of work as proof
+      claim: The speaker describes something particular that they built or achieved.
+      hear: built, project, launched, made, wrote, led, reduced, helped
+      probe: What is one thing you did in the last year that you would show me first?
+    - say: Says why they are here
+      claim: The speaker says what they are looking for or why they are interested in this job.
+      hear: looking for, now, next, interested, would like, that is why, that's why, here
+      probe: And what brings you here today?
+  strong: >
+    I am a backend developer. For the last three years I have looked after the ordering system of a food delivery company, together with two others. The thing I would show you first is from last winter: every Friday evening the system became slow, and I found out that we asked the database for the
+    same menu forty times for each order. That is fixed, and Fridays are quiet now. I studied electronics before that, so I like it when things have to work without somebody watching. I am looking for a place with harder problems of that kind and with people I can learn from, and that is why I am here.
+
+- id: st-help
+  topic: Working with others
+  skill: Helping others
+  level: 2
+  ask: Tell me about a time when you helped somebody else to get better at their work.
+  points:
+    - say: Describes who it was and what was hard for them
+      claim: The speaker describes a person who had difficulties with something.
+      hear: new, junior, colleague, struggled, difficult, did not know, could not, stuck
+      probe: What was hard for that person?
+    - say: Says how they helped
+      claim: The speaker helped by explaining, working together or giving feedback.
+      hear: showed, explained, together, sat, every week, pair, asked, let
+      probe: What did you do, step by step?
+    - say: Let the other person do the work
+      claim: The other person did the work themselves in the end.
+      hear: themselves, herself, himself, alone, on their own, let them, without me, own
+      probe: How did you avoid simply doing it for them?
+    - say: Tells what became of it
+      claim: The speaker says how the other person improved.
+      hear: later, now, today, months, after that, could, better, leads
+      probe: Where is that person today?
+  strong: >
+    A new colleague in my team was afraid of releases. Every time it was their turn they asked me to look at it, and I always just did it, which helped nobody. So we agreed on three rounds. In the first one I did the release and said aloud what I was thinking. In the second one they did it and talked, and I sat next to them
+    with my hands in my pockets. In the third one I was in another room with my phone on. They called once. After that they never asked again, and two months later I saw them explain it to the next new colleague, with the same three rounds.

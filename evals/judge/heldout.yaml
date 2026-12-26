@@ -1,0 +1,230 @@
+# Labelled like dev.yaml, but never used to choose anything. The numbers in the README come from here.
+
+- q: fe-slow-page
+  covers: [1, 2]
+  says: >
+    So I'd open the dev tools and go to the network tab and slow it down to, like, 3G, and then I see what takes long. Most of the time it's the pictures, so I would make them smaller, use webp.
+- q: fe-slow-page
+  covers: [3, 5]
+  says: >
+    We had this problem and the bundle was three megabytes, because someone imported the whole of lodash and moment. I kicked those out and split the rest by route. And now there is a check in the pipeline that fails when it gets bigger than three hundred kilobytes.
+- q: fe-slow-page
+  covers: []
+  says: >
+    I would talk to the hosting company, maybe they have a faster plan. Or we use a different framework, I heard Svelte is much faster than React, so maybe we should rewrite it in that.
+- q: fe-accessible
+  covers: [1, 2]
+  says: >
+    I always use a real button and not a div with an on click. And then I go through the page with the tab key and see if I can get everywhere, and that I see which element is selected at the moment.
+- q: fe-accessible
+  covers: [3, 4]
+  says: >
+    I turn on VoiceOver on my Mac and listen to what it reads. And the grey text, uh, we had a light grey on white, nobody with bad eyes could read that, so we made it much darker.
+- q: fe-state
+  covers: [1, 4]
+  says: >
+    If only one component needs it then I leave it in there with use state. In the store there's only the user who is logged in, and the language. I don't put everything in Redux any more like we did before.
+- q: fe-state
+  covers: [2, 3]
+  says: >
+    Everything that comes from the API I do with React Query, that handles the refetching and all this. And the filters are in the query string, so when I copy the address and send it to somebody then they see the same list.
+- q: fe-closure
+  covers: [1, 3]
+  says: >
+    It's when a function, um, still knows the variables from outside, from where it was defined. I use it for example for a debounce, where the timer is kept.
+- q: fe-form
+  covers: [1, 3]
+  says: >
+    Twenty is a lot. I'd ask the insurance people which ones they really need, and the rest I would put on several pages, one after the other. And I would save it all the time so if you close the tab and open it again tomorrow it's still filled in.
+- q: fe-form
+  covers: [2]
+  says: >
+    The most important thing is that when you type something wrong it tells you right there under the box what's wrong, and not a list at the top after you clicked send.
+- q: fe-render
+  covers: [2, 3]
+  says: >
+    I think React draws all ten thousand rows again each time you press a key. So I would use something like react window, so it only makes the rows that you can see on the screen.
+- q: fe-security
+  covers: [1, 2]
+  says: >
+    Someone could write a script in there and then it runs for everybody who opens the page, and it could steal the login. So you must never use inner HTML with that, React does the escaping for you.
+- q: fe-css
+  covers: [1, 4]
+  says: >
+    I start with the phone and then make it bigger. And before the release I take my old Android and my wife's iPhone and look at it on both, and with a really long German word in the title.
+- q: fe-offline
+  covers: [1, 2, 4]
+  says: >
+    I'd save everything in the browser, in IndexedDB. When they press save and there's no internet it goes on a list, and when the internet is back the list gets sent. And there's a little icon that shows this one is not uploaded yet.
+
+- q: st-conflict
+  covers: [1, 2, 4]
+  says: >
+    There was a tester in my team, and she wanted to stop the release because of a problem in Internet Explorer. For her it was important because the biggest customer still used that, which I didn't know. So we moved the release by two days.
+- q: st-conflict
+  covers: []
+  says: >
+    Conflicts happen, that's normal. You have to listen, you have to find a compromise, and it's important that nobody takes it personally. That's how I always do it.
+- q: st-failure
+  covers: [1, 3]
+  says: >
+    I sent an email to all our customers with the wrong link in it. I saw it two minutes later, and then I wrote a second mail with the right link and said sorry.
+- q: st-failure
+  covers: []
+  says: >
+    Honestly the project failed because the other team didn't deliver. We told them many times. They were always late and management didn't do anything.
+- q: st-proud
+  covers: [1, 2, 3]
+  says: >
+    Before, the nurses had to write the temperature on paper, and then somebody typed it in. I made a small app for the tablet for that. I did the design and the code, and my colleague did the server.
+- q: st-deadline
+  covers: [1, 3]
+  says: >
+    It was the tax update, it had to be out by the first of January, there was no way around that. In November I already saw that we can't do all of it, and I went to my boss and said that.
+- q: st-unclear
+  covers: [1, 2]
+  says: >
+    My boss said, make something with AI, that was the whole task, nothing else. So I went to the people in customer service and in sales and asked them what annoys them the most in their day.
+- q: st-unclear
+  covers: [3, 4]
+  says: >
+    After three days I had something you could click, it wasn't pretty, and I showed it to two of them. They laughed about it, but they told me exactly what's missing. Now the whole department works with it.
+- q: st-lead
+  covers: [1, 3]
+  says: >
+    I wanted that all the teams use the same design components, and there were four teams. So I took one page of theirs, and I built it with the new components in one afternoon, and showed them how short the code is.
+- q: st-feedback
+  covers: [1, 3]
+  says: >
+    My team lead told me that I talk too much in meetings and the quiet people don't get a chance. So now I count to five in my head before I say something.
+- q: st-feedback
+  covers: []
+  says: >
+    I'm always open for feedback, I think feedback is a gift. In our company we had a feedback round every six months and it was always positive for me.
+- q: st-why-leave
+  covers: [1, 2]
+  says: >
+    I've used your app for two years to learn Spanish, and I really like how short the lessons are. And I've been building learning software for schools, so I know how hard that is.
+- q: st-intro
+  covers: [1, 2]
+  says: >
+    Hi, I'm Priya. I work as a frontend developer in a bank. Last year I rebuilt the page where people apply for a credit card, and since then twice as many people finish it.
+- q: st-help
+  covers: [1, 2]
+  says: >
+    We had an intern who was scared of Git, he always lost his changes. So I sat with him every morning for fifteen minutes and we did it together, slowly, and I drew the branches on paper for him.
+
+- q: da-drop
+  covers: [1, 3]
+  says: >
+    First thing, I check if the data is even complete, maybe the import from Sunday didn't run. And if that's okay then I look at it per country and per device, to see where it comes from.
+- q: da-drop
+  covers: [2, 4]
+  says: >
+    I'd look at the same week last year, because maybe there was a holiday. And then, did fewer people come to the shop, or did they come and not buy, that's a big difference.
+- q: da-join
+  covers: [1, 2]
+  says: >
+    Probably some customers are in there twice, so each order gets counted twice. I would just count how many rows I have before and after.
+- q: da-join
+  covers: [3]
+  says: >
+    You should group the orders by customer first and make the sum there, and only then put it together with the customers table.
+- q: da-abtest
+  covers: [1, 2]
+  says: >
+    Two days is nothing, there isn't even a weekend in there. And how many people were that? If it's only a few hundred then that can just be luck.
+- q: da-abtest
+  covers: []
+  says: >
+    Eight percent is a lot, so I would say congratulations, let's take the green one. Green is also a positive color, people connect it with go.
+- q: da-explain
+  covers: [1, 2, 3]
+  says: >
+    You sort all the numbers and take the one in the middle. It's good for salaries, because if the boss earns ten million then the average is super high, but nobody earns that.
+- q: da-metric
+  covers: [1, 3]
+  says: >
+    I'd take how many people did at least five lessons this week. Not the downloads, because people download it and never open it again.
+- q: da-missing
+  covers: [1, 2]
+  says: >
+    The question is why they didn't fill it in. Maybe it's mostly older people who don't like to say it. And if I just kick them out then I only have the young ones left, and the result is wrong.
+- q: da-chart
+  covers: [2, 3]
+  says: >
+    I make one chart with two lines, not more. All the other stuff goes out. And on top I write what it means, like, we lose money in France, and not revenue by country.
+- q: da-window
+  covers: [1, 3]
+  says: >
+    With row number, partition by the customer and order by the date, and then I take number one and two. And the ones who only have one order, they'd get null, so I have to decide what to do with them.
+
+- q: pm-no
+  covers: [1, 2]
+  says: >
+    I'd ask them what they want to do with it, what's the actual problem. And then I ask the developers how long it takes, and if it's six weeks then the other thing that we planned can't happen.
+- q: pm-no
+  covers: [3]
+  says: >
+    Maybe we can give them access to the API, and then they can build that part on their own.
+- q: pm-metric
+  covers: [1, 3]
+  says: >
+    Before we start I'd write down, we want five percent more people who find what they're looking for. And then only half of the visitors see the new one, so we can compare both.
+- q: pm-metric
+  covers: []
+  says: >
+    I would look at how the team feels about it, and if there are no big bugs then it's a success for me. We'd also have a small launch party.
+- q: pm-users
+  covers: [1, 2]
+  says: >
+    I ask them to show me how they did it yesterday, the real thing. And I sit beside them and don't say anything, I just look at what they click.
+- q: pm-users
+  covers: [4, 5]
+  says: >
+    We look in the analytics how many have that problem, if it's one percent then it's not so important. And then I'd click something together in Figma and let a few of them try it.
+- q: pm-cut
+  covers: [1, 2, 5]
+  says: >
+    I would sit down with them and ask what exactly is missing. And then we go through the list, and what isn't really needed for the first day comes later. And I'd tell marketing on the same day, so they don't print anything.
+- q: pm-bad-idea
+  covers: [3, 5]
+  says: >
+    I'd say, let us try it with ten customers for two weeks and see. And if he still wants it then we do it, he's the boss, and then I do it with full energy as well.
+- q: pm-favourite
+  covers: [1, 3]
+  says: >
+    I like Google Maps, it just always works, wherever I am. What I'd change is that I can write a private note on a street, like, no parking here after six.
+- q: pm-kill
+  covers: [1, 3, 4]
+  says: >
+    I'd check how many people really still click on it, and who they are. And then write them an email three months before, and tell them how they can do the same thing with the new version.
+
+- q: fj-project
+  covers: [1, 2, 4]
+  says: >
+    I made a Telegram bot for my class that tells you which room the lecture is in, because they changed it all the time and we ran around. The hard part was that the university has no API, so I had to read it out of a PDF, that took me two weeks.
+- q: fj-why
+  covers: [2, 3]
+  says: >
+    I can explain things to people. I gave maths lessons to kids for three years, and two of them hated maths and now they study engineering.
+- q: fj-weakness
+  covers: [1, 3]
+  says: >
+    I'm bad at saying no. I say yes to everything and then I have too much. Now I write down everything I promised on one page, and if the page is full then I have to say no.
+- q: fj-weakness
+  covers: []
+  says: >
+    I think I work too hard sometimes, and I'm a perfectionist, so everything has to be a hundred percent.
+- q: fj-learn
+  covers: [1, 2]
+  says: >
+    I learned Japanese on my own because I wanted to read manga without waiting for the translation. I did twenty minutes every morning on the bus, first the signs and then ten words a day.
+- q: fj-team
+  covers: [1, 2]
+  says: >
+    I'd write to that person, only the two of us, and ask what's going on. Maybe there's something at home, you never know.
+- q: fj-five-years
+  covers: [1, 2, 4]
+  says: >
+    I'd like to be able to build a whole product on my own, from the design to the server, because I like it when I can see the whole thing. I've already started, I have a small app in the store.

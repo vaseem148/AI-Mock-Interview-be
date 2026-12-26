@@ -1,0 +1,204 @@
+# Product manager.
+
+- id: pm-no
+  topic: Priorities
+  level: 2
+  ask: Your biggest customer wants a feature that nobody else needs, and sales has already half promised it. What do you do?
+  points:
+    - say: Finds out what the customer really needs
+      claim: The speaker talks to the customer to understand the problem behind the request.
+      hear: why, problem, talk to, call, understand, behind, need, ask them
+      probe: What do you want to know from that customer first?
+    - say: Weighs what it costs
+      claim: The speaker considers what the feature costs and what would not be built instead.
+      hear: cost, weeks, instead, effort, maintain, roadmap, opportunity, not build
+      probe: What will not be built if you say yes?
+    - say: Looks for another way
+      claim: The speaker looks for an alternative such as a smaller version, an integration or a general solution.
+      hear: smaller, alternative, api, integration, general, workaround, others, export
+      probe: Is there anything between yes and no?
+    - say: Says a clear yes or no, with the reason
+      claim: The speaker gives the customer a clear answer and explains the reason.
+      hear: honest, tell, explain, clear, no, reason, decide, transparent
+      probe: What are the words you use with the customer?
+    - say: Settles it with sales
+      claim: The speaker agrees with sales on how promises are made in future.
+      hear: sales, promise, agree, rule, process, before, future, together
+      probe: And how do you keep sales from promising the next one?
+  strong: >
+    I would call the customer before I discuss anything inside the company, and ask them to show me what they do today. Often the feature they describe is a solution, and the problem behind it is smaller. Let us say they want a special export for their accountant. Then maybe a general interface helps them and forty others. If not, I put it on the table with its price: this is
+    five weeks, and it moves the mobile app into autumn. Is that customer worth it? Sometimes the answer is yes, and that is fine, but then we decide it with open eyes. If it is no, I tell them myself, with the reason and with what we can do instead. And I sit down with sales, not to complain, but to agree on one sentence that they may always say: "I will ask, you will hear from us by Friday."
+
+- id: pm-metric
+  topic: Measuring
+  level: 2
+  ask: You launch a new search in your shop. How will you know in four weeks whether it was a success?
+  points:
+    - say: Says before the launch what success means
+      claim: The speaker defines the goal or the number before the launch.
+      hear: before, goal, define, target, hypothesis, expect, baseline, decide
+      probe: When do you decide what counts as a success?
+    - say: Chooses a number that is close to the people
+      claim: The metric shows whether people find and buy what they search for.
+      hear: find, buy, conversion, add to cart, click, no results, orders, search again
+      probe: Many people use the search. Is that good or bad?
+    - say: Compares with something
+      claim: The speaker compares with the old search, for example in an A/B test.
+      hear: compare, a/b, test, old, before, control, half of, group
+      probe: Sales went up in December. Was that your search?
+    - say: Watches what could get worse
+      claim: The speaker also checks numbers that must not get worse.
+      hear: speed, slower, returns, complaints, support, not worse, guardrail, revenue
+      probe: What could quietly get worse at the same time?
+    - say: Talks to people, too
+      claim: The speaker watches or asks users as well as looking at numbers.
+      hear: interview, watch, talk, ask, users, feedback, observe, session
+      probe: The number does not move. How do you find out why?
+  strong: >
+    I write it down before we launch, otherwise everything looks like a success afterwards. For a search I would not count how often it is used. If people search more, maybe they find less. I count how many searches lead to something in the basket, and how many end with no result. Today that is, let us say, eleven percent, and I want fourteen. Half of the visitors get the new
+    search and the other half keep the old one, for four weeks, because December alone would lift every number. Next to it I watch two things that must not get worse, the speed and the returns. And I read a hundred searches that failed, one by one. That is boring, and I have learned more from it than from any dashboard.
+
+- id: pm-users
+  topic: Research
+  level: 1
+  ask: How do you find out what your users need, when they all tell you something different?
+  points:
+    - say: Asks about what they did, not what they want
+      claim: The speaker asks users about their past behaviour instead of asking what they want.
+      hear: last time, show me, what did you, behaviour, behavior, how do you, story, past
+      probe: What do you ask them? Give me one of your questions.
+    - say: Watches them
+      claim: The speaker observes people while they work.
+      hear: watch, observe, sit next to, look over, visit, screen, see how
+      probe: Do people always do what they tell you?
+    - say: Looks for what they have in common
+      claim: The speaker groups the answers and looks for patterns.
+      hear: pattern, group, common, several, theme, same problem, cluster, sort
+      probe: Ten people, ten opinions. How do you make one thing out of it?
+    - say: Checks it with numbers
+      claim: The speaker checks with data how many people have the problem.
+      hear: data, numbers, how many, survey, analytics, percent, support tickets, measure
+      probe: How do you know that it is not only these ten?
+    - say: Tries it out cheaply
+      claim: The speaker tests an idea with a prototype or a small experiment.
+      hear: prototype, test, sketch, small, experiment, try, fake, mock
+      probe: How do you find out that you are wrong before you have built it?
+  strong: >
+    I do not ask what they want. Then I get ten wish lists. I ask, "when was the last time you did this, and how did it go?", and then I am quiet. Even better is to sit next to them. In my last job everybody told us the reports were too slow, and when I watched, I saw them copy the numbers by hand into another table. Speed was not the problem. After about eight talks the
+    same two or three things come back, whatever the words are. I write each one on a card with the names of the people who had it. Then I check in our data and in the support messages whether it is eight people or eight thousand. And before anybody writes code, I show a drawing to five of them and look at where their finger goes.
+
+- id: pm-cut
+  topic: Delivery
+  level: 2
+  ask: Two weeks before the launch the team tells you that it will take five. What do you do in the next hour?
+  points:
+    - say: Stays calm and wants to understand
+      claim: The speaker asks the team what exactly is left and why.
+      hear: ask, what is left, why, understand, list, listen, team, thank
+      probe: What is your first question to the team?
+    - say: Cuts the scope
+      claim: The speaker looks for things that can be left out or delivered later.
+      hear: cut, leave out, later, scope, smaller, must have, without, first version
+      probe: What can go, and how do you decide that?
+    - say: Does not just add people or hours
+      claim: More people or overtime do not solve the problem.
+      hear: overtime, more people, weekends, burn out, quality, slower, not help
+      probe: Would you ask them to work on the weekend?
+    - say: Checks what the date is worth
+      claim: The speaker asks whether the date is really fixed and what a delay costs.
+      hear: date, fixed, move, delay, why that day, contract, campaign, cost
+      probe: What happens if we launch three weeks later?
+    - say: Tells everybody who depends on it
+      claim: The speaker informs the others early and honestly.
+      hear: tell, inform, today, early, marketing, management, honest, customers
+      probe: Who has to hear it today?
+  strong: >
+    First I say thank you, and I mean it, because I would rather hear it now than in thirteen days. Then we write down everything that is left, in half an hour, on one wall. For each thing I ask: can we launch without it, and be a little ashamed but not wrong? Usually a third of it falls off there. I do not ask for weekends. They bring three days and cost two weeks afterwards. Then I look at the
+    date itself. Is there a contract behind it, or did we once put it on a slide? If there is a fair on that day, we go with the small version. If not, a week later with a good one is better. And I call marketing and my boss the same day, with two options and the one I recommend, not with a problem.
+
+- id: pm-bad-idea
+  topic: Leading
+  level: 3
+  ask: Your boss is in love with an idea that you think is wrong. How do you handle that?
+  points:
+    - say: Takes the idea seriously
+      claim: The speaker first tries to understand why the boss likes the idea.
+      hear: understand, why, listen, ask, reason, what he sees, what she sees, maybe right
+      probe: What if your boss sees something that you do not?
+    - say: Brings facts, not taste
+      claim: The speaker brings data or user feedback to the discussion.
+      hear: data, facts, users, evidence, numbers, research, example, showed
+      probe: How do you make it more than your opinion against theirs?
+    - say: Suggests a cheap test
+      claim: The speaker suggests a small test before building everything.
+      hear: test, small, prototype, two weeks, experiment, try, pilot, cheap
+      probe: Neither of you can know it. What would settle it?
+    - say: Speaks openly, but not in front of everybody
+      claim: The speaker says honestly that they disagree, in private.
+      hear: alone, private, one on one, honest, openly, in person, say
+      probe: Where and how do you say it?
+    - say: Goes along with the decision
+      claim: The speaker supports the decision once it is made.
+      hear: decision, support, commit, accept, go along, once, behind it, still
+      probe: And if the boss says, we do it anyway?
+  strong: >
+    I assume first that I am the one who is missing something. So I ask, what did you see that made you think of it? Twice in my life the answer changed my mind. If I still think it is wrong, I say so, but in a talk between the two of us and not in the big meeting, and I bring what I have: here are six users, and none of them had that problem last month. Then I do not try to win, I try
+    to make it cheap to find out. Give me two weeks and a page with a button that does nothing yet, and we count who presses it. If it works, I am happy to be wrong. And if the boss decides to build it without a test, I say once more clearly what I am worried about, and then I do it properly. A half-hearted try proves nothing for anybody.
+
+- id: pm-favourite
+  topic: Product sense
+  level: 1
+  ask: Which app or product do you like a lot, and what would you change about it?
+  points:
+    - say: Names one and says what it is good at
+      claim: The speaker names a product and explains what it does well.
+      hear: i like, love, use, every day, because, good at, app, simple
+      probe: What does it do better than the others?
+    - say: Knows who it is for
+      claim: The speaker says for which people or situation the product is made.
+      hear: people who, for, users, families, students, when you, target, somebody
+      probe: Who is it made for, and who not?
+    - say: Suggests one concrete change
+      claim: The speaker proposes one specific change to the product.
+      hear: would change, would add, i would, instead, remove, missing, could
+      probe: If you could change just one thing by next month?
+    - say: Says why it would help the company, too
+      claim: The change would also be good for the business.
+      hear: business, money, revenue, subscribe, stay, keep, more people, cost, pay
+      probe: Why should the company pay for that?
+    - say: Thinks about why it is not there yet
+      claim: The speaker thinks about reasons why the company has not done it.
+      hear: probably, maybe they, risk, reason, difficult, trade, on purpose, against
+      probe: They are not stupid. Why have they not done it already?
+  strong: >
+    I like the app of my library. You scan the book, and it tells you when it has to go back, and that is all. It is for people like my mother, who does not want an account for anything. What I would change is the moment when a book is late. Today it sends a cold message with the fee. I would send it three days earlier, with one button, "keep it for two more weeks".
+    That is kinder, and it is also good for the library, because each late book costs them a phone call and another reader who is waiting. I can guess why they have not done it: if somebody else has reserved the book, the button must not be there, and then two systems have to talk to each other. So I would begin with the books that nobody is waiting for.
+
+- id: pm-kill
+  topic: Priorities
+  level: 3
+  ask: Tell me how you decide to take something out of a product, when some people still use it.
+  points:
+    - say: Knows who uses it and what for
+      claim: The speaker finds out how many people use the feature and why.
+      hear: how many, percent, who, use it, usage, why, data, customers
+      probe: Two percent use it. Is that enough to know?
+    - say: Counts what it costs to keep
+      claim: Keeping an old feature costs maintenance, support or makes the product more complicated.
+      hear: maintain, maintenance, support, cost, complex, complicated, bugs, slow
+      probe: Why not simply leave it in? It hurts nobody.
+    - say: Offers these people a way out
+      claim: The remaining users get an alternative, an export or enough time.
+      hear: alternative, export, replace, migrate, months, time, help, instead
+      probe: What do the people do who need it every day?
+    - say: Tells them early and plainly
+      claim: The speaker announces the removal early and gives the reason.
+      hear: announce, tell, email, early, explain, reason, warn, message
+      probe: How do they hear about it?
+    - say: Takes it out in steps
+      claim: The feature is removed step by step, for example first hidden for new customers.
+      hear: step, first, hide, new customers, gradually, switch off, then, back
+      probe: Do you press one button and it is gone?
+  strong: >
+    Two percent sounds like nothing, until you see that it is the two percent who pay the most. So I look at names, not only at the share, and I call five of them and ask what they do with it. Then I write down what it costs us to keep it: every change has to work with it, and support explains it twice a week. If we decide to stop, they need another way before I take
+    this one away. An export, or the new function that does the same in two clicks. New customers do not see it from the first day on. The others get a message in simple words, with the reason and a date that is at least three months away, and one more when there are two weeks left. And we switch it off before we delete the code, so that we can go back if I was wrong.

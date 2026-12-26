@@ -1,0 +1,241 @@
+# Frontend developer.
+
+- id: fe-slow-page
+  topic: Speed
+  level: 2
+  ask: People complain that your start page takes six seconds on a phone. How do you find out why, and what do you do first?
+  points:
+    - say: Measures on a real, slow phone
+      claim: The speaker measures the page with a tool or on a slow device before changing anything.
+      hear: lighthouse, measure, network tab, dev tools, devtools, throttle, real device, performance tab, web vitals
+      probe: How would you see where the six seconds go?
+    - say: Makes pictures smaller
+      claim: The speaker compresses images or loads them in the right size.
+      hear: images, compress, webp, avif, size, lazy, resize
+      probe: The page has a photo of four megabytes at the top. What do you do with it?
+    - say: Sends less JavaScript
+      claim: The speaker reduces the amount of JavaScript, for example by splitting the code.
+      hear: bundle, code splitting, split, javascript, dynamic import, remove, library, tree shaking
+      probe: What about the script? It is two megabytes.
+    - say: Shows something early
+      claim: The most important content is shown first, before the rest is loaded.
+      hear: server side, first, render, skeleton, above the fold, critical, preload, stream
+      probe: What does somebody see in the first second?
+    - say: Makes sure it stays fast
+      claim: The speaker checks the speed regularly or sets a limit.
+      hear: budget, monitor, ci, regularly, limit, real users, alert
+      probe: How do you stop it from getting slow again by next year?
+  strong: >
+    I would open it on a cheap phone with a slow connection, not on my laptop, and look at the network tab. Usually it is two things. The first is pictures: a photo of four megabytes that is shown four centimetres wide. I save it in the right
+    size, in a modern format, and load the ones further down only when somebody scrolls. The second is JavaScript. I look at what is in the bundle, throw out the library that we use for one function, and load the rest per page. Then I care about what people see
+    first: the headline and the button should come from the server, before any script has run. And I put a limit into the build. If somebody adds two hundred kilobytes, the build fails and we talk about it.
+
+- id: fe-accessible
+  topic: Accessibility
+  level: 1
+  ask: How do you make sure that somebody who cannot use a mouse, or cannot see the screen, can still use what you build?
+  points:
+    - say: Uses the right HTML elements
+      claim: The speaker uses proper HTML elements such as button, label and headings.
+      hear: semantic, button, label, heading, html, nav, native, not a div
+      probe: What is wrong with a div that you can click?
+    - say: Makes everything work with the keyboard
+      claim: Everything can be reached and used with the keyboard, and the focus is visible.
+      hear: keyboard, tab, focus, enter, escape
+      probe: I open your menu and press the tab key. What happens?
+    - say: Tries it with a screen reader
+      claim: The speaker tests with a screen reader.
+      hear: screen reader, voiceover, nvda, talkback, aria, alt text
+      probe: Have you ever listened to one of your own pages?
+    - say: Checks contrast and size
+      claim: The text has enough contrast and can be enlarged.
+      hear: contrast, colour, color, zoom, font size, bigger, readable
+      probe: And somebody who can see, but not very well?
+  strong: >
+    Most of it comes for free if I use the right elements. A real button can be reached with the tab key, it reacts to enter, and a screen reader calls it a button. A div with a click handler does none of that. So I put the mouse away once for every feature and do the whole thing with the keyboard, and I look whether I
+    can always see where I am. When a dialog opens the focus goes into it, and back to where it was when it closes. Then I turn on the screen reader and close my eyes for two minutes, which is humbling. Contrast is checked by a tool in our build. The best tip I ever got was to ask somebody who depends on
+    it, and we do that twice a year.
+
+- id: fe-state
+  topic: Architecture
+  level: 2
+  ask: In a bigger app, where do you keep your data? How do you decide what is global and what is not?
+  points:
+    - say: Keeps state as close as possible
+      claim: State should be kept close to the component that uses it.
+      hear: local, close, component, useState, lift, only where, near
+      probe: An open menu, is that something for the global store?
+    - say: Separates data from the server
+      claim: Data from the server is a cache and is handled differently from the state of the interface.
+      hear: server state, cache, react query, tanstack, swr, refetch, stale, fetch
+      probe: The list of orders comes from the server. Where does it live in your app?
+    - say: Puts into the address what belongs there
+      claim: Filters, tabs or pages belong into the URL.
+      hear: url, address, query parameter, search params, link, share, back button
+      probe: Somebody filters a list and sends the link to a colleague. What does the colleague see?
+    - say: Names what is really global
+      claim: Only a few things are global, such as the signed in user, the theme or the language.
+      hear: user, theme, language, auth, global, context, store
+      probe: What is left for the global store then?
+  strong: >
+    I start with the smallest place. Whether a menu is open is the business of the menu and of nobody else. When two components need the same thing, it moves up to the parent they share, not to the top. Data from the server is something different: I do not own it, I only have a copy, so it goes into a cache that knows when it is old and
+    fetches it again. Filters, the current tab and the page of a list go into the address, so that the back button works and you can send somebody the link. When you have done all that, very little is left that is really global. Who is signed in, the language, light or dark. For that I do not need a big library.
+
+- id: fe-closure
+  topic: JavaScript
+  level: 1
+  ask: What is a closure in JavaScript, and where did you last use one?
+  points:
+    - say: Explains it in simple words
+      claim: A closure is a function that remembers the variables from the place where it was created.
+      hear: remembers, function, variables, outer, scope, access, inside
+      probe: Can you explain it to somebody who does not program?
+    - say: Says that it still works after the outer function has finished
+      claim: The function can still use the variables after the outer function has ended.
+      hear: after, finished, returned, still, ended, later
+      probe: What happens to the variable when the outer function is finished?
+    - say: Gives an example from practice
+      claim: The speaker gives an example such as a counter, an event handler or a debounce function.
+      hear: counter, debounce, event handler, callback, timer, hook, private, example
+      probe: Where did you need one in real code?
+    - say: Knows a trap
+      claim: A closure can hold an old value or keep memory in use.
+      hear: stale, old value, memory, leak, loop, var, dependency
+      probe: Did a closure ever give you a bug?
+  strong: >
+    A closure is a function that remembers the variables around it from the moment it was made, even when the function that made it has long finished. Think of a note that you put into somebody's pocket: they walk away, and they still have it. I used one last week for a search field. The debounce function keeps the timer in a variable outside,
+    so every key press can cancel the last timer, and nobody else can touch it. The trap is that it remembers the variable from that moment. In React I once had an interval that always showed zero, because it was still looking at the first render. That one cost me an afternoon.
+
+- id: fe-form
+  topic: Interfaces
+  level: 2
+  ask: You build a form with twenty fields for an insurance company. What do you do so that people do not give up halfway?
+  points:
+    - say: Asks for less
+      claim: The speaker removes fields that are not needed or splits the form into steps.
+      hear: remove, fewer, steps, split, really need, shorter, optional, sections
+      probe: Do we really need all twenty?
+    - say: Helps with mistakes at the right moment
+      claim: Errors are shown next to the field and explain what to do.
+      hear: error, next to the field, message, validate, blur, inline, red
+      probe: Somebody types a wrong date. When and where do you tell them?
+    - say: Never loses what was typed
+      claim: What people have typed is saved and is still there later.
+      hear: save, draft, local storage, lost, reload, later, come back, autosave
+      probe: The phone rings, and an hour later they come back. What do they find?
+    - say: Uses what the browser can do
+      claim: The browser can fill in fields and show the right keyboard on a phone.
+      hear: autofill, autocomplete, input type, numeric, keyboard, email, tel
+      probe: Most people do this on a phone. What changes for you?
+    - say: Watches where people stop
+      claim: The speaker measures at which field people give up.
+      hear: analytics, measure, drop, where, funnel, test with users, watch
+      probe: How would you find out which question makes them leave?
+  strong: >
+    First I would fight about the twenty. In my experience a third of them are there because somebody once wanted to know. Then I group the rest into three or four steps and say how many there are. Labels stay above the field. A mistake is explained right next to the field, when they leave it and not while they are typing, and it says what to do: "please
+    enter the year with four digits". On a phone the number fields open the number keyboard, and name and address are filled in by the browser if the fields are named correctly. Everything is saved after each step, so when the phone rings nothing is lost. And I measure at which field people leave. The last time it was the tax number, and
+    a sentence on where to find it was enough.
+
+- id: fe-render
+  topic: Frameworks
+  level: 2
+  ask: A list with ten thousand rows feels slow when you type into the search field above it. What is going on, and how do you fix it?
+  points:
+    - say: Finds the reason with a tool
+      claim: The speaker uses a profiler or developer tools to see what is rendered.
+      hear: profiler, dev tools, devtools, measure, performance, flame, highlight
+      probe: How would you prove that it is the list, and not the network?
+    - say: Explains that every key draws the whole list again
+      claim: Every key press renders all rows again.
+      hear: re-render, rerender, every key, each key, all rows, renders, whole list
+      probe: What happens in the browser with every letter?
+    - say: Draws only what is visible
+      claim: Only the visible rows are rendered, with virtualisation or pages.
+      hear: virtual, virtualise, virtualize, windowing, visible, pagination, pages, only render
+      probe: Nobody can look at ten thousand rows at once. What follows from that?
+    - say: Does not wait for the list while typing
+      claim: The filtering is delayed or done with lower priority so that typing stays fast.
+      hear: debounce, defer, transition, delay, worker, memo, server
+      probe: How do you keep the typing smooth, even if the filtering takes a while?
+  strong: >
+    I would record it with the profiler first, so I do not guess. What I expect to see is that every letter changes the state at the top, and then all ten thousand rows are drawn again, although only twenty of them fit on the screen. So the big step is to draw only the rows you can see, plus a few above and below. That usually solves it alone. Then I
+    separate the field from the list: the letter appears immediately, and the list follows a moment later, with a deferred value or a short delay. If the filter itself is slow, it belongs on the server, with an index. Things like memo I add last, and only if the profiler still shows me a reason.
+
+- id: fe-security
+  topic: Security
+  level: 2
+  ask: Users can write comments on your page. What could somebody do with that field, and how do you protect the others?
+  points:
+    - say: Names cross site scripting
+      claim: Somebody could put a script into a comment that then runs in the browser of other people.
+      hear: xss, cross site, script, inject, javascript, runs
+      probe: What if somebody writes a script tag into the comment?
+    - say: Shows text as text
+      claim: Comments are escaped or sanitised before they are shown.
+      hear: escape, sanitise, sanitize, innerHTML, dompurify, text, encode
+      probe: How do you show the comment so that nothing in it can run?
+    - say: Checks on the server
+      claim: The input is checked on the server, not only in the browser.
+      hear: server, backend, validate, client side, trust
+      probe: Your form checks the length. Is that enough?
+    - say: Protects the session
+      claim: Session cookies cannot be read by scripts, or a content security policy limits scripts.
+      hear: http only, httponly, cookie, csp, content security policy, token
+      probe: Say something slips through anyway. What limits the damage?
+  strong: >
+    The classic attack is to write a script into the comment. If I show it as HTML, it runs in the browser of everybody who reads the page, with their session, and can post or buy in their name. So a comment is text and is shown as text, and modern frameworks do that as long as nobody uses the function that sets raw HTML. If we want bold and links, I clean it with
+    a well known library and a short list of allowed tags, not with my own regular expression. The server checks everything again, because nobody has to use my form to send something. And in case something slips through, the session cookie cannot be read by scripts, and a content security policy only allows scripts from our own address.
+
+- id: fe-css
+  topic: Layout
+  level: 1
+  ask: How do you build a page that looks right on a small phone and on a very wide screen?
+  points:
+    - say: Starts with the small screen
+      claim: The speaker designs for the small screen first.
+      hear: mobile first, small screen, phone first, start with
+      probe: Which size do you begin with, and why?
+    - say: Uses flexible layouts
+      claim: The layout uses flexbox, grid or relative units and not fixed pixels.
+      hear: flexbox, flex, grid, rem, percent, fluid, clamp, max width, relative
+      probe: What do you use for the columns?
+    - say: Breaks where the content needs it
+      claim: Breakpoints depend on the content, or container queries are used.
+      hear: media query, media queries, breakpoint, container quer, content
+      probe: How do you choose the sizes at which the layout changes?
+    - say: Tests with real content and real devices
+      claim: The speaker tests with real phones, long texts or enlarged fonts.
+      hear: real device, test, long text, zoom, translate, german, different phones
+      probe: What breaks first, in your experience?
+  strong: >
+    I begin with the phone, because there I have to decide what matters. One column, in the right order, and it already works. Then I pull the window wider until it starts to look silly, and that is where I change the layout, not at the width of a certain phone. For columns I use grid with a minimum width, so the cards flow by themselves, and lines of
+    text never get longer than about seventy characters, even on a huge screen. For components that appear in different places I use container queries, so they look at their own space. And I test with ugly content: a name with forty letters, no picture, and the font at two hundred percent. That is what breaks first, not the screen size.
+
+- id: fe-offline
+  topic: Robustness
+  level: 3
+  ask: Your app is used by technicians in basements, where the connection comes and goes. How do you build it so that they can keep working?
+  points:
+    - say: Stores the data on the device
+      claim: The data is stored on the device, for example in IndexedDB.
+      hear: indexeddb, local, store, device, cache, sqlite, service worker
+      probe: They open the app without any connection. Where does the content come from?
+    - say: Queues what was changed
+      claim: Changes are kept in a queue and sent when the connection is back.
+      hear: queue, sync, later, when online, background sync, retry, outbox
+      probe: They press save, and there is no network. What happens to the report?
+    - say: Handles conflicts
+      claim: The speaker has a rule for the case that two people changed the same thing.
+      hear: conflict, last write, merge, version, both, same time, overwrite
+      probe: The office changed the same order in the meantime. Who wins?
+    - say: Shows the state honestly
+      claim: The app shows whether something is saved only on the device or has been sent.
+      hear: indicator, shows, status, not sent, pending, saved, icon, banner
+      probe: How does the technician know that the office has really got it?
+    - say: Sends nothing twice
+      claim: Sending again does not create the same entry twice.
+      hear: idempotent, id, twice, duplicate, unique, same key
+      probe: The connection breaks in the middle of sending. Is the report there twice?
+  strong: >
+    I would turn it around: the app always works with the data on the phone, and the network only brings the two sides together. In the morning, with a connection, it loads the orders of the day. When somebody presses save, it goes into the local database and into an outbox, and the button says "saved on this phone". As soon as there is a connection the
+    outbox is sent, in order, and each entry has an id that was made on the phone, so nothing appears twice if it breaks off in the middle. For conflicts I need a rule per field: notes from both sides are kept, for the status the technician wins, because they are standing in front of the machine. And a small number at the top says how many reports have not been sent yet.

@@ -1,0 +1,21 @@
+# Render Blueprint. The models need about 2 GB of memory, and the recogniser needs real processors: with less
+# than two, the interviewer thinks noticeably longer. The database is any PostgreSQL 16, for example Neon.
+services:
+  - type: web
+    name: jawab-api
+    runtime: docker
+    plan: pro
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: WEB_ORIGIN # e.g. https://jawab.example, without a slash at the end
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ROOMS
+        value: "2"
+      - key: ANTHROPIC_API_KEY # optional: without it the question bank asks the second questions
+        sync: false
